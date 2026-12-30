@@ -1,0 +1,134 @@
+"""Render a self-contained profile SVG from GitHub's contribution calendar."""
+import argparse
+import base64
+import datetime as dt
+import json
+import os
+from pathlib import Path
+import tempfile
+import urllib.request
+from xml.sax.saxutils import escape
+
+ROOT = Path(__file__).resolve().parent
+ASSETS = ROOT
+OWNER = "Toriki1111"
+QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
+
+def planet_level(count):
+    if type(count) is not int or count < 0:
+        raise ValueError("Invalid contribution count")
+    return sum(count >= n for n in (1, 4, 8, 13, 21))
+
+def calendar_days(calendar):
+    """Reject invalid/partial response rather than displaying false zeroes."""
+    days = []
+    for week in calendar["weeks"]:
+        for day in week["contributionDays"]:
+            date = dt.date.fromisoformat(day["date"])
+            count = day["contributionCount"]
+            planet_level(count)
+            if days and date != days[-1][0] + dt.timedelta(days=1):
+                raise ValueError("Missing, duplicated or unordered contribution day")
+            days.append((date, count))
+    if not days or len(days) > 367 or sum(n for _, n in days) != calendar["totalContributions"]:
+        raise ValueError("Incomplete or inconsistent calendar")
+    return days
+
+def query_calendar(token, login=OWNER):
+    if not token:
+        raise ValueError("GitHub token required; use the workflow or --pending.")
+    body = json.dumps({"query":QUERY, "variables":{"login":login}}).encode()
+    req = urllib.request.Request("https://api.github.com/graphql", data=body, headers={
+        "Authorization":f"Bearer {token}", "Content-Type":"application/json",
+        "User-Agent":"Toriki-Orbital-Profile/1.0"
+    }, method="POST")
+    with urllib.request.urlopen(req, timeout=25) as response:
+        data = json.load(response)
+    if data.get("errors") or not data.get("data", {}).get("user"):
+        raise ValueError("GitHub did not supply a contribution calendar. Existing SVG was not replaced.")
+    return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
+
+def t(x,y,label,size=12,color="#aebbc5",weight=400,align="start",space=0):
+    return (f'<text x="{x}" y="{y}" fill="{color}" font-family="DejaVu Sans Mono, monospace" '
+            f'font-size="{size}" font-weight="{weight}" text-anchor="{align}" letter-spacing="{space}">{escape(label)}</text>')
+
+def planet(x,y,count,scale=1):
+    level = planet_level(count)
+    r=5.5*scale
+    strokes=["#52606a","#53687d","#569bd0","#65c6ff","#9be6ff","#d1f5ff"]
+    result=[]
+    if level>=4:
+        result.append(f'<circle cx="{x}" cy="{y}" r="{r*1.85}" fill="#1676ff" opacity="{.16 if level==4 else .27}"/>')
+    result.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#p{level})" stroke="{strokes[level]}" stroke-width="{.6*scale}"/>')
+    if level:
+        result.append(f'<path d="M{x-r*.76} {y+r*.25}Q{x} {y-r*.42} {x+r*.75} {y+r*.13}" stroke="#f6fbff" stroke-width="{.55*scale}" opacity=".25" fill="none"/>')
+    if level>=3:
+        result.append(f'<ellipse cx="{x}" cy="{y}" rx="{r*1.4}" ry="{r*.42}" transform="rotate(-25 {x} {y})" stroke="{strokes[level]}" fill="none" stroke-width="{.62*scale}" opacity=".65"/>')
+    return "".join(result)
+
+def image_layer():
+    extensions={"png":"image/png","jpg":"image/jpeg","jpeg":"image/jpeg","webp":"image/webp"}
+    for ext,mime in extensions.items():
+        path=ASSETS/f"background.{ext}"
+        if path.is_file():
+            if path.stat().st_size > 5*1024*1024:
+                raise ValueError("Background must be 5 MiB or smaller.")
+            data=base64.b64encode(path.read_bytes()).decode()
+            return (f'<image x="20" y="76" width="1160" height="397" clip-path="url(#heroClip)" '
+                    f'preserveAspectRatio="xMidYMid slice" href="data:{mime};base64,{data}"/>'
+                    '<rect x="20" y="76" width="1160" height="397" fill="#03080f" opacity=".22"/>')
+    return ""
+
+def render(days):
+    frame=(ASSETS/"frame.svg").read_text(encoding="utf-8").removesuffix("</svg>")
+    layer=image_layer()
+    frame=frame.replace("<!-- BACKGROUND -->",layer)
+    if layer:
+        frame=frame.replace("IMAGE SLOT / 01","")
+    s=[frame,'<rect x="20" y="473" width="1160" height="263" fill="#080e16"/>',
+       '<line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>',
+       t(44,507,"02  /  ORBITAL ACTIVITY",20,"#e8e6db",700,space=1),
+       t(44,526,"GITHUB CONTRIBUTIONS  ·  ONE PLANET PER DAY",10),
+       '<rect x="895" y="486" width="259" height="27" fill="none" stroke="#475460"/>']
+    if days is None:
+        s += [t(1024,504,"AWAITING GITHUB DATA",11,"#e8b96b",700,"middle"),
+              t(600,614,"The calendar will appear after the first successful refresh.",15,"#aebbc5",400,"middle")]
+    else:
+        s.append(t(1024,504,f"{sum(n for _,n in days):,} CONTRIBUTIONS",11,"#e8b96b",700,"middle"))
+        start=days[0][0]-dt.timedelta(days=(days[0][0].weekday()+1)%7)
+        x0,y0,stride=80,568,20.0
+        for yi,label in ((0,"S"),(1,"M"),(3,"W"),(5,"F")):
+            s.append(t(50,y0+yi*19+3,label,10))
+        previous_month=None
+        last_label=-9
+        for day,count in days:
+            offset=(day-start).days
+            col,row=divmod(offset,7)
+            x,y=x0+col*stride,y0+row*19
+            if day.month!=previous_month and col-last_label>=2:
+                s.append(t(x,550,day.strftime("%b").upper(),10))
+                previous_month=day.month
+                last_label=col
+            s.append(f'<g class="planet"><title>{day.isoformat()}: {count} contributions</title>{planet(x,y,count)}</g>')
+    s += ['<line x1="44" y1="699" x2="1156" y2="699" stroke="#3d4956"/>',
+          t(44,722,"THERMAL INDEX",11,"#e6ac48",700,space=1)]
+    for ix,(n,label) in enumerate(zip([0,1,4,8,13,21],["0","1–3","4–7","8–12","13–20","21+"])):
+        x=191+ix*93
+        s.extend((planet(x,716,n,1.1),t(x+13,720,label,10)))
+    s.extend((t(1150,722,"COOL → BLUE-HOT",11,"#8bbcf7",700,"end",1),"</svg>"))
+    return "\n".join(s)+"\n"
+
+def main():
+    parser=argparse.ArgumentParser()
+    parser.add_argument("--pending",action="store_true",help="Render without using or inventing calendar data.")
+    args=parser.parse_args()
+    days=None if args.pending else calendar_days(query_calendar(os.environ.get("GITHUB_TOKEN")))
+    svg=render(days)
+    target=ASSETS/"orbital-profile.svg"
+    with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=ASSETS,delete=False) as output:
+        output.write(svg)
+        path=Path(output.name)
+    path.replace(target)
+    print("Rendered pending profile." if days is None else f"Rendered {len(days)} days from GitHub.")
+
+if __name__=="__main__": main()

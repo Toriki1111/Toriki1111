@@ -1,0 +1,26 @@
+import datetime as dt
+import unittest
+import xml.etree.ElementTree as ET
+from render_profile import calendar_days, planet_level, render, query_calendar
+class ProfileTests(unittest.TestCase):
+    def test_exact_thresholds(self):
+        self.assertEqual([planet_level(x) for x in (0,1,3,4,7,8,12,13,20,21,100)], [0,1,1,2,2,3,3,4,4,5,5])
+    def test_calendar_uses_real_dates(self):
+        calendar={"totalContributions": 25, "weeks": [{"contributionDays": [{"date":"2026-12-27","contributionCount":0},{"date":"2026-12-28","contributionCount":4},{"date":"2026-12-29","contributionCount":21}]}]}
+        days=calendar_days(calendar)
+        self.assertEqual(days, [(dt.date(2026,12,27),0),(dt.date(2026,12,28),4),(dt.date(2026,12,29),21)])
+        svg=render(days)
+        root=ET.fromstring(svg)
+        self.assertIn("2026-12-29: 21 contributions",svg)
+        self.assertIn("25 CONTRIBUTIONS",svg)
+        self.assertNotIn("DEMO",svg)
+        self.assertEqual(len(root.findall(".//{http://www.w3.org/2000/svg}g[@class='planet']")),3)
+    def test_missing_data_is_not_shown_as_zero(self):
+        self.assertIn("AWAITING GITHUB DATA", render(None))
+        with self.assertRaises(ValueError): calendar_days({"weeks":[],"totalContributions":0})
+    def test_rejects_malformed_or_inconsistent_data(self):
+        with self.assertRaises(ValueError):
+            calendar_days({"totalContributions":4,"weeks":[{"contributionDays":[{"date":"2026-12-29","contributionCount":3}]}]})
+    def test_no_credentials_in_markup(self):
+        self.assertNotIn("GITHUB_TOKEN",render(None))
+if __name__=="__main__": unittest.main()

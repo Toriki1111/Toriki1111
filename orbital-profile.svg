@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="756" viewBox="0 0 1200 756">
+<title>Toriki orbital archive</title><desc>Personal developer profile and GitHub contribution calendar.</desc>
+<defs><clipPath id="heroClip"><rect x="20" y="76" width="1160" height="397"/></clipPath><pattern id="grid" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0V36" fill="none" stroke="#48515b" stroke-width="0.5" opacity=".28"/></pattern><radialGradient id="space" cx="45%" cy="40%" r="75%"><stop stop-color="#101b2a"/><stop offset="1" stop-color="#05090f"/></radialGradient>
+<radialGradient id="p0" cx="30%" cy="24%" r="80%"><stop stop-color="#46525b"/><stop offset="1" stop-color="#192127"/></radialGradient>
+<radialGradient id="p1" cx="30%" cy="24%" r="80%"><stop stop-color="#8091a2"/><stop offset="1" stop-color="#253542"/></radialGradient>
+<radialGradient id="p2" cx="30%" cy="24%" r="80%"><stop stop-color="#a9d3ed"/><stop offset="1" stop-color="#31658f"/></radialGradient>
+<radialGradient id="p3" cx="30%" cy="24%" r="80%"><stop stop-color="#a9e7ff"/><stop offset="1" stop-color="#1162bf"/></radialGradient>
+<radialGradient id="p4" cx="30%" cy="24%" r="80%"><stop stop-color="#bff2ff"/><stop offset="1" stop-color="#1660f0"/></radialGradient>
+<radialGradient id="p5" cx="30%" cy="24%" r="80%"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#2174ff"/></radialGradient>
+</defs>
+<rect x="0" y="0" width="1200" height="756" fill="#080d13" stroke="none" stroke-width="1" />
+<rect x="20" y="20" width="1160" height="716" fill="none" stroke="#59636b" stroke-width="1" />
+<rect x="20" y="20" width="1160" height="56" fill="#e8e6db" stroke="none" stroke-width="1" />
+<rect x="20" y="20" width="12" height="56" fill="#e6ac48" stroke="none" stroke-width="1" />
+<text x="48" y="55" fill="#222b31" font-family="DejaVu Sans Mono" font-size="18" font-weight="700" letter-spacing="1" >TORIKI  /  PERSONAL ARCHIVE</text>
+<text x="1155" y="55" fill="#48565d" font-family="DejaVu Sans Mono" font-size="13" font-weight="400" letter-spacing="1" text-anchor="end">ORBITAL INTERFACE   //   01</text>
+<rect x="20" y="76" width="1160" height="397" fill="url(#space)" stroke="none" stroke-width="1" />
+
+<rect x="20" y="76" width="1160" height="397" fill="url(#grid)" stroke="none" stroke-width="1" />
+<circle cx="358" cy="275" r="65" stroke="#73808a" stroke-width=".8" opacity=".35" fill="none" stroke-dasharray="2 7"/>
+<circle cx="358" cy="275" r="112" stroke="#73808a" stroke-width=".8" opacity=".35" fill="none" stroke-dasharray="4 7"/>
+<circle cx="358" cy="275" r="159" stroke="#73808a" stroke-width=".8" opacity=".35" fill="none" stroke-dasharray="2 7"/>
+<circle cx="358" cy="275" r="208" stroke="#73808a" stroke-width=".8" opacity=".35" fill="none" stroke-dasharray="4 7"/>
+<line x1="567.0" y1="275.0" x2="559.0" y2="275.0" stroke="#89949d" stroke-width="1.6" />
+<line x1="538.9993093909477" y1="379.5" x2="532.0711061606721" y2="375.5" stroke="#89949d" stroke-width="1.6" />
+<line x1="462.5" y1="455.9993093909477" x2="458.5" y2="449.0711061606721" stroke="#89949d" stroke-width="1.6" />
+<line x1="253.50000000000006" y1="455.9993093909477" x2="257.50000000000006" y2="449.0711061606722" stroke="#89949d" stroke-width="1.6" />
+<line x1="177.0006906090523" y1="379.5" x2="183.92889383932783" y2="375.5" stroke="#89949d" stroke-width="1.6" />
+<line x1="149.0" y1="275.0" x2="157.0" y2="275.0" stroke="#89949d" stroke-width="1.6" />
+<line x1="177.00069060905233" y1="170.49999999999997" x2="183.92889383932786" y2="174.49999999999997" stroke="#89949d" stroke-width="1.6" />
+<line x1="253.4999999999999" y1="94.00069060905238" x2="257.4999999999999" y2="100.92889383932788" stroke="#89949d" stroke-width="1.6" />
+<line x1="462.5" y1="94.00069060905233" x2="458.5" y2="100.92889383932786" stroke="#89949d" stroke-width="1.6" />
+<line x1="538.9993093909476" y1="170.4999999999999" x2="532.0711061606721" y2="174.49999999999991" stroke="#89949d" stroke-width="1.6" />
+<line x1="48" y1="100" x2="160" y2="100" stroke="#e7ac48" stroke-width="2" />
+<text x="48" y="123" fill="#aeb9c3" font-family="DejaVu Sans Mono" font-size="12" font-weight="400" letter-spacing="2" >FIELD IMAGE / 01</text>
+<text x="48" y="144" fill="#e7ac48" font-family="DejaVu Sans Mono" font-size="13" font-weight="700" letter-spacing="0.6" >FIELD IMAGERY</text>
+<line x1="348" y1="275" x2="368" y2="275" stroke="#7d8996" stroke-width="1" />
+<line x1="358" y1="265" x2="358" y2="285" stroke="#7d8996" stroke-width="1" />
+<text x="358" y="302" fill="#aeb7c0" font-family="DejaVu Sans Mono" font-size="14" font-weight="400" letter-spacing="1" text-anchor="middle">IMAGE SLOT / 01</text>
+<text x="48" y="449" fill="#9ea9b0" font-family="DejaVu Sans Mono" font-size="12" font-weight="400" letter-spacing="1" >01 / OBSERVATION FIELD</text>
+<rect x="662" y="96" width="494" height="357" fill="#11171d" stroke="#6c787f" stroke-width="1" opacity=".97"/>
+<rect x="662" y="96" width="494" height="36" fill="#c8c8bc" stroke="none" stroke-width="1" />
+<rect x="662" y="96" width="7" height="36" fill="#e7ac48" stroke="none" stroke-width="1" />
+<text x="682" y="120" fill="#273239" font-family="DejaVu Sans Mono" font-size="13" font-weight="700" letter-spacing="1.3" >OPERATOR // PROFILE</text>
+<text x="1138" y="120" fill="#273239" font-family="DejaVu Sans Mono" font-size="12" font-weight="400" letter-spacing="1" text-anchor="end">FILE 001</text>
+<text x="685" y="196" fill="#e8e6db" font-family="DejaVu Sans" font-size="64" font-weight="700" letter-spacing="3" >TORIKI</text>
+<text x="688" y="225" fill="#e6ac48" font-family="DejaVu Sans Mono" font-size="18" font-weight="700" letter-spacing="1.8" >COMPUTER SCIENCE / AI</text>
+<line x1="686" y1="245" x2="1130" y2="245" stroke="#5b666e" stroke-width="1" />
+<text x="686" y="272" fill="#a0abb2" font-family="DejaVu Sans Mono" font-size="12" font-weight="400" letter-spacing="2" >FIELD</text>
+<text x="785" y="272" fill="#e7e5d9" font-family="DejaVu Sans Mono" font-size="17" font-weight="400" letter-spacing="0" >Computer Vision</text>
+<text x="785" y="297" fill="#e7e5d9" font-family="DejaVu Sans Mono" font-size="17" font-weight="400" letter-spacing="0" >LLM Agents &amp; AI Systems</text>
+<text x="785" y="322" fill="#e7e5d9" font-family="DejaVu Sans Mono" font-size="17" font-weight="400" letter-spacing="0" >Real-time 3D / Unreal Engine</text>
+<line x1="686" y1="336" x2="1130" y2="336" stroke="#44515a" stroke-width="1" />
+<text x="686" y="361" fill="#a0abb2" font-family="DejaVu Sans Mono" font-size="12" font-weight="400" letter-spacing="2" >STACK</text>
+<text x="785" y="361" fill="#e7e5d9" font-family="DejaVu Sans Mono" font-size="17" font-weight="400" letter-spacing="0" >Python  /  C++  /  TS</text>
+<line x1="686" y1="375" x2="1130" y2="375" stroke="#44515a" stroke-width="1" />
+<text x="686" y="402" fill="#a0abb2" font-family="DejaVu Sans Mono" font-size="12" font-weight="400" letter-spacing="2" >ID</text>
+<text x="785" y="402" fill="#e7e5d9" font-family="DejaVu Sans Mono" font-size="17" font-weight="400" letter-spacing="0" >@Toriki1111</text>
+<text x="685" y="434" fill="#b6c1c7" font-family="DejaVu Sans Mono" font-size="12" font-weight="400" letter-spacing="1.2" >◈  RESEARCH  /  BUILD  /  EXPLORE</text>
+
+<rect x="20" y="473" width="1160" height="263" fill="#080e16"/>
+<line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>
+<text x="44" y="507" fill="#e8e6db" font-family="DejaVu Sans Mono, monospace" font-size="20" font-weight="700" text-anchor="start" letter-spacing="1">02  /  ORBITAL ACTIVITY</text>
+<text x="44" y="526" fill="#aebbc5" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">GITHUB CONTRIBUTIONS  ·  ONE PLANET PER DAY</text>
+<rect x="895" y="486" width="259" height="27" fill="none" stroke="#475460"/>
+<text x="1024" y="504" fill="#e8b96b" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0">AWAITING GITHUB DATA</text>
+<text x="600" y="614" fill="#aebbc5" font-family="DejaVu Sans Mono, monospace" font-size="15" font-weight="400" text-anchor="middle" letter-spacing="0">The calendar will appear after the first successful refresh.</text>
+<line x1="44" y1="699" x2="1156" y2="699" stroke="#3d4956"/>
+<text x="44" y="722" fill="#e6ac48" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1">THERMAL INDEX</text>
+<circle cx="191" cy="716" r="6.050000000000001" fill="url(#p0)" stroke="#52606a" stroke-width="0.66"/>
+<text x="204" y="720" fill="#aebbc5" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">0</text>
+<circle cx="284" cy="716" r="6.050000000000001" fill="url(#p1)" stroke="#53687d" stroke-width="0.66"/><path d="M279.402 717.5125Q284 713.459 288.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/>
+<text x="297" y="720" fill="#aebbc5" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">1–3</text>
+<circle cx="377" cy="716" r="6.050000000000001" fill="url(#p2)" stroke="#569bd0" stroke-width="0.66"/><path d="M372.402 717.5125Q377 713.459 381.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/>
+<text x="390" y="720" fill="#aebbc5" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">4–7</text>
+<circle cx="470" cy="716" r="6.050000000000001" fill="url(#p3)" stroke="#65c6ff" stroke-width="0.66"/><path d="M465.402 717.5125Q470 713.459 474.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="470" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 470 716)" stroke="#65c6ff" fill="none" stroke-width="0.682" opacity=".65"/>
+<text x="483" y="720" fill="#aebbc5" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">8–12</text>
+<circle cx="563" cy="716" r="11.192500000000003" fill="#1676ff" opacity="0.16"/><circle cx="563" cy="716" r="6.050000000000001" fill="url(#p4)" stroke="#9be6ff" stroke-width="0.66"/><path d="M558.402 717.5125Q563 713.459 567.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="563" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 563 716)" stroke="#9be6ff" fill="none" stroke-width="0.682" opacity=".65"/>
+<text x="576" y="720" fill="#aebbc5" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">13–20</text>
+<circle cx="656" cy="716" r="11.192500000000003" fill="#1676ff" opacity="0.27"/><circle cx="656" cy="716" r="6.050000000000001" fill="url(#p5)" stroke="#d1f5ff" stroke-width="0.66"/><path d="M651.402 717.5125Q656 713.459 660.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="656" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 656 716)" stroke="#d1f5ff" fill="none" stroke-width="0.682" opacity=".65"/>
+<text x="669" y="720" fill="#aebbc5" font-family="DejaVu Sans Mono, monospace" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">21+</text>
+<text x="1150" y="722" fill="#8bbcf7" font-family="DejaVu Sans Mono, monospace" font-size="11" font-weight="700" text-anchor="end" letter-spacing="1">COOL → BLUE-HOT</text>
+</svg>
