@@ -30,8 +30,8 @@ def calendar_days(calendar):
             if days and date != days[-1][0] + dt.timedelta(days=1):
                 raise ValueError("Missing, duplicated or unordered contribution day")
             days.append((date, count))
-    if not days or len(days) > 367 or sum(n for _, n in days) != calendar["totalContributions"]:
-        raise ValueError("Incomplete or inconsistent calendar")
+    if not days or len(days) > 378 or sum(n for _, n in days) != calendar["totalContributions"]:
+        raise ValueError(f"Incomplete or inconsistent calendar: days={len(days)}, daily total={sum(n for _, n in days)}, reported total={calendar['totalContributions']}")
     return days
 
 def query_calendar(token, login=OWNER):

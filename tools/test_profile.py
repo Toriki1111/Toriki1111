@@ -15,6 +15,11 @@ class ProfileTests(unittest.TestCase):
         self.assertIn("25 CONTRIBUTIONS",svg)
         self.assertNotIn("DEMO",svg)
         self.assertEqual(len(root.findall(".//{http://www.w3.org/2000/svg}g[@class='planet']")),3)
+    def test_complete_calendar_may_include_partial_boundary_weeks(self):
+        start=dt.date(2025,12,28)
+        raw=[{"date":(start+dt.timedelta(days=i)).isoformat(),"contributionCount":1 if i==367 else 0} for i in range(368)]
+        calendar={"totalContributions":1,"weeks":[{"contributionDays":raw[i:i+7]} for i in range(0,len(raw),7)]}
+        self.assertEqual(len(calendar_days(calendar)),368)
     def test_missing_data_is_not_shown_as_zero(self):
         self.assertIn("AWAITING GITHUB DATA", render(None))
         with self.assertRaises(ValueError): calendar_days({"weeks":[],"totalContributions":0})
