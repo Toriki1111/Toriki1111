@@ -1,0 +1,72 @@
+name: Refresh orbital profile
+on:
+  schedule:
+    - cron: '23 3 * * *'
+  workflow_dispatch:
+  push:
+    paths:
+      - 'images/background.png'
+      - 'images/background.jpg'
+      - 'images/background.jpeg'
+      - 'images/background.webp'
+      - 'assets/banners/frame.svg'
+      - 'tools/render_profile.py'
+      - '.github/workflows/orbital-profile.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: orbital-profile
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.repository == 'Toriki1111/Toriki1111' && github.ref == format('refs/heads/{0}', github.event.repository.default_branch)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Organize starter files once
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [ -f tools/render_profile.py ]; then exit 0; fi
+          mkdir -p assets/banners assets/widgets tools images
+          git mv frame.svg assets/banners/frame.svg
+          git mv orbital-profile.svg assets/widgets/orbital-profile.svg
+          git mv render_profile.py tools/render_profile.py
+          git mv test_profile.py tools/test_profile.py
+          python3 - <<'PY'
+          from pathlib import Path
+          p=Path("tools/render_profile.py")
+          s=p.read_text().replace('ROOT = Path(__file__).resolve().parent','ROOT = Path(__file__).resolve().parents[1]').replace('ASSETS = ROOT','ASSETS = ROOT / "assets"').replace('path=ASSETS/f"background.{ext}"','path=ROOT/"images"/f"background.{ext}"').replace('ASSETS/"frame.svg"','ASSETS/"banners"/"frame.svg"').replace('target=ASSETS/"orbital-profile.svg"','target=ASSETS/"widgets"/"orbital-profile.svg"').replace('dir=ASSETS,delete=False','dir=target.parent,delete=False')
+          p.write_text(s)
+          p=Path("README.md");p.write_text(p.read_text().replace('src="orbital-profile.svg"','src="assets/widgets/orbital-profile.svg"'))
+          p=Path("SETUP.md");p.write_text(p.read_text().replace('background.png','images/background.png').replace('background.jpg','images/background.jpg').replace('background.jpeg','images/background.jpeg').replace('background.webp','images/background.webp'))
+          Path("images/README.md").write_text("# Background\n\nUpload one background.png, background.jpg, background.jpeg or background.webp here (max 5 MiB). The profile refreshes automatically.\n")
+          PY
+          python3 -m unittest discover -s tools -v
+          git add -- README.md SETUP.md assets tools images
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Organize profile artwork, widgets and rendering tools'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
+      - name: Check renderer
+        run: python3 -m unittest discover -s tools -v
+      - name: Fetch GitHub calendar and render SVG
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 tools/render_profile.py
+      - name: Publish generated graphic only if changed
+        shell: bash
+        run: |
+          git add -- assets/widgets/orbital-profile.svg
+          if git diff --cached --quiet; then
+            echo 'Nothing changed.'
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh orbital activity'
+          git push origin "HEAD:${GITHUB_REF_NAME}"
