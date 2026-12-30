@@ -9,8 +9,8 @@ import tempfile
 import urllib.request
 from xml.sax.saxutils import escape
 
-ROOT = Path(__file__).resolve().parent
-ASSETS = ROOT
+ROOT = Path(__file__).resolve().parents[1]
+ASSETS = ROOT / "assets"
 OWNER = "Toriki1111"
 QUERY = """query($login:String!){user(login:$login){contributionsCollection{contributionCalendar{totalContributions weeks{contributionDays{date contributionCount}}}}}}"""
 
@@ -69,7 +69,7 @@ def planet(x,y,count,scale=1):
 def image_layer():
     extensions={"png":"image/png","jpg":"image/jpeg","jpeg":"image/jpeg","webp":"image/webp"}
     for ext,mime in extensions.items():
-        path=ASSETS/f"background.{ext}"
+        path=ROOT/"images"/f"background.{ext}"
         if path.is_file():
             if path.stat().st_size > 5*1024*1024:
                 raise ValueError("Background must be 5 MiB or smaller.")
@@ -80,7 +80,7 @@ def image_layer():
     return ""
 
 def render(days):
-    frame=(ASSETS/"frame.svg").read_text(encoding="utf-8").removesuffix("</svg>")
+    frame=(ASSETS/"banners"/"frame.svg").read_text(encoding="utf-8").removesuffix("</svg>")
     layer=image_layer()
     frame=frame.replace("<!-- BACKGROUND -->",layer)
     if layer:
@@ -124,8 +124,8 @@ def main():
     args=parser.parse_args()
     days=None if args.pending else calendar_days(query_calendar(os.environ.get("GITHUB_TOKEN")))
     svg=render(days)
-    target=ASSETS/"orbital-profile.svg"
-    with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=ASSETS,delete=False) as output:
+    target=ASSETS/"widgets"/"orbital-profile.svg"
+    with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=target.parent,delete=False) as output:
         output.write(svg)
         path=Path(output.name)
     path.replace(target)
