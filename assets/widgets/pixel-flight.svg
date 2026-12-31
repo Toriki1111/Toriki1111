@@ -70,7 +70,7 @@
 
 <rect x="20" y="473" width="1160" height="263" fill="#080e16"/>
 <line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>
-<text x="44" y="507" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="1">02  /  ORBITAL ACTIVITY</text>
+<text x="44" y="507" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="1">02  /  ACTIVITY</text>
 <text x="44" y="526" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">ONE PLANET PER DAY  ·  BRIGHTER BLUE MEANS MORE CONTRIBUTIONS</text>
 <rect x="895" y="486" width="259" height="27" fill="none" stroke="#475460"/>
 <text x="1024" y="504" fill="#e8b96b" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0">349 CONTRIBUTIONS</text>
