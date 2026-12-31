@@ -202,7 +202,6 @@ def render(days):
     s=[frame,'<rect x="20" y="473" width="1160" height="263" fill="#080e16"/>',
        '<line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>',
        t(44,507,"02  /  ACTIVITY",20,"#e8e6db",700,space=1),
-       t(44,526,"ONE PLANET PER DAY  ·  BRIGHTER BLUE MEANS MORE CONTRIBUTIONS",10),
        '<rect x="896" y="486" width="260" height="27" fill="none" stroke="#475460"/>']
     if days is None:
         s += [t(1026,504,"AWAITING GITHUB DATA",11,"#e8b96b",700,"middle"),
