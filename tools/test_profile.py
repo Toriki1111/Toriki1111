@@ -1,8 +1,13 @@
 import datetime as dt
 import unittest
 import xml.etree.ElementTree as ET
-from render_profile import calendar_days, planet_level, render, query_calendar
+from render_profile import flight_plan, calendar_days, planet_level, render, query_calendar
 class ProfileTests(unittest.TestCase):
+    def test_flight_order(self):
+        cells = [(0, i, 80+i*20, 568, n) for i, n in enumerate([54, 0, 2, 1, 2, 32])]
+        self.assertEqual([stop[2] for stop in flight_plan(cells)], [3, 2, 4, 5, 0])
+        self.assertEqual(list(flight_plan([cells[1]])), [])
+
     def test_exact_thresholds(self):
         self.assertEqual([planet_level(x) for x in (0,1,3,4,7,8,12,13,20,21,100)], [0,1,1,2,2,3,3,4,4,5,5])
     def test_calendar_uses_real_dates(self):

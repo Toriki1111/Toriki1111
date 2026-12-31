@@ -49,7 +49,7 @@ def query_calendar(token, login=OWNER):
     return data["data"]["user"]["contributionsCollection"]["contributionCalendar"]
 
 def t(x,y,label,size=12,color="#aebbc5",weight=400,align="start",space=0):
-    return (f'<text x="{x}" y="{y}" fill="{color}" font-family="DejaVu Sans Mono, monospace" '
+    return (f'<text x="{x}" y="{y}" fill="{color}" font-family="Arial, Helvetica, sans-serif" '
             f'font-size="{size}" font-weight="{weight}" text-anchor="{align}" letter-spacing="{space}">{escape(label)}</text>')
 
 def planet(x,y,count,scale=1):
@@ -79,6 +79,69 @@ def image_layer():
                     '<rect x="20" y="76" width="1160" height="397" fill="#03080f" opacity=".22"/>')
     return ""
 
+def flight_plan(cells):
+    remaining = [cell for cell in cells if cell[4] > 0]
+    x, y, direction, tick = 24, 568, 1, 12
+    while remaining:
+        # Prefer the nearest planet only when contribution counts are equal.
+        target = min(remaining, key=lambda c: (c[4], (c[2]-x)**2 + (c[3]-y)**2))
+        remaining.remove(target)
+        row, col, nx, ny, count = target
+        if nx != x:
+            direction = 1 if nx > x else -1
+        distance = ((nx-x)**2 + (ny-y)**2)**0.5
+        tick += 2 + round(distance / 95)
+        yield tick, row, col, nx, ny, direction
+        x, y = nx, ny
+        tick += 1
+
+
+def snack_run(cells):
+    route = list(flight_plan(cells))
+    if not route:
+        return ""
+    last, _, _, x, y, direction = route[-1]
+    exit_x = 1220 if direction > 0 else -20
+    end = last + 5 + round(abs(exit_x-x) / 95)
+    beats = end + 14
+    duration = beats * 120
+
+    def pct(beat):
+        return f"{100 * beat / beats:.4f}%"
+
+    motion, turns, fades, rules = [], [], [], []
+    departure = 0
+    for index, (beat, row, col, x, y, direction) in enumerate(route):
+        turns.append(f"{pct(departure)}{{transform:scaleX({direction})}}")
+        departure = beat + (5 if beat == last else 1)
+        motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({x}px,{y}px)}}")
+        fades.append(f"@keyframes eat{index}{{0%,{pct(beat-.15)}{{opacity:1}}"
+                     f"{pct(beat+.25)},{pct(end+4)}{{opacity:0}}100%{{opacity:1}}}}")
+        rules.append(f"#day{col}_{row}{{animation-name:eat{index}}}")
+    return "\n".join([
+        "<style>",
+        "#runner{display:none}",
+        "@media (prefers-reduced-motion:no-preference){",
+        f".planet,#runner{{animation:{duration}ms linear infinite}}",
+        *rules, *fades,
+        ".jaw{animation:chew 120ms linear infinite;transform-origin:-8px 1px}",
+        "@keyframes chew{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1.45)}}",
+        ".plume{animation:burn 90ms alternate infinite;transform-origin:-42px 8px}",
+        "@keyframes burn{to{transform:scaleX(.55)}}",
+        f"#ship{{animation:face {duration}ms steps(1,end) infinite}}",
+        "@keyframes face{", *turns, "}",
+        "#runner{display:inline;animation-name:run}",
+        "@keyframes run{",
+        f"0%,{pct(12)}{{transform:translate(24px,568px);opacity:0}}",
+        f"{pct(route[0][0])},{pct(last+5)}{{opacity:1}}",
+        *motion,
+        f"{pct(end)},100%{{transform:translate({exit_x}px,{y}px);opacity:0}}",
+        "}}",
+        "</style>",
+        '<g id="runner" display="none"><g id="ship"><use href="#rocket"/></g></g>',
+    ])
+
+
 def render(days):
     frame=(ASSETS/"banners"/"frame.svg").read_text(encoding="utf-8").removesuffix("</svg>")
     layer=image_layer()
@@ -99,6 +162,7 @@ def render(days):
         x0,y0,stride=80,568,20.0
         for yi,label in ((0,"S"),(1,"M"),(3,"W"),(5,"F")):
             s.append(t(50,y0+yi*19+3,label,10))
+        cells = []
         previous_month=None
         last_label=-9
         for day,count in days:
@@ -109,7 +173,9 @@ def render(days):
                 s.append(t(x,550,day.strftime("%b").upper(),10))
                 previous_month=day.month
                 last_label=col
-            s.append(f'<g class="planet"><title>{day.isoformat()}: {count} contributions</title>{planet(x,y,count)}</g>')
+            cells.append((row, col, x, y, count))
+            s.append(f'<g class="planet" id="day{col}_{row}"><title>{day.isoformat()}: {count} contributions</title>{planet(x,y,count)}</g>')
+        s.append(snack_run(cells))
     s += ['<line x1="44" y1="699" x2="1156" y2="699" stroke="#3d4956"/>',
           t(44,722,"THERMAL INDEX",11,"#e6ac48",700,space=1)]
     for ix,(n,label) in enumerate(zip([0,1,4,8,13,21],["0","1–3","4–7","8–12","13–20","21+"])):
