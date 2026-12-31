@@ -5,8 +5,19 @@ from render_profile import flight_plan, calendar_days, planet_level, render, que
 class ProfileTests(unittest.TestCase):
     def test_flight_order(self):
         cells = [(0, i, 80+i*20, 568, n) for i, n in enumerate([54, 0, 2, 1, 2, 32])]
-        self.assertEqual([stop[2] for stop in flight_plan(cells)], [3, 2, 4, 5, 0])
-        self.assertEqual(list(flight_plan([cells[1]])), [])
+        self.assertEqual([stop[2] for stop in flight_plan(cells)], [1, 3, 2, 4, 5, 0])
+
+    def test_empty_days_are_shuffled_before_active_days(self):
+        counts = [7, 0, 0, 1, 0, 0, 0, 4, 0, 0]
+        cells = [(0, i, 80+i*20, 568, n) for i, n in enumerate(counts)]
+        def order(seed):
+            return [stop[2] for stop in flight_plan(cells, seed)]
+        self.assertEqual(order(1), order(1))
+        self.assertNotEqual(order(1)[:7], order(2)[:7])
+        for seed in range(10):
+            self.assertCountEqual(order(seed), range(len(cells)))
+            self.assertEqual([counts[i] for i in order(seed)], sorted(counts))
+        self.assertEqual(len(list(flight_plan([cells[1]]))), 1)
 
     def test_exact_thresholds(self):
         self.assertEqual([planet_level(x) for x in (0,1,3,4,7,8,12,13,20,21,100)], [0,1,1,2,2,3,3,4,4,5,5])

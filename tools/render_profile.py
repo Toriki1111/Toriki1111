@@ -5,6 +5,7 @@ import datetime as dt
 import json
 import math
 import os
+import random
 from pathlib import Path
 import tempfile
 import urllib.request
@@ -80,13 +81,18 @@ def image_layer():
                     '<rect x="20" y="76" width="1160" height="397" fill="#03080f" opacity=".22"/>')
     return ""
 
-def flight_plan(cells):
+def flight_plan(cells, seed=None):
+    empty = [cell for cell in cells if cell[4] == 0]
+    random.Random(seed).shuffle(empty)
     remaining = [cell for cell in cells if cell[4] > 0]
     x, y, direction, tick = 24, 568, 1, 12
-    while remaining:
-        # Prefer the nearest planet only when contribution counts are equal.
-        target = min(remaining, key=lambda c: (c[4], (c[2]-x)**2 + (c[3]-y)**2))
-        remaining.remove(target)
+    while empty or remaining:
+        if empty:
+            target = empty.pop()
+        else:
+            # Break ties between active days by distance.
+            target = min(remaining, key=lambda c: (c[4], (c[2]-x)**2 + (c[3]-y)**2))
+            remaining.remove(target)
         row, col, nx, ny, count = target
         if nx != x:
             direction = 1 if nx > x else -1
@@ -96,17 +102,18 @@ def flight_plan(cells):
         elif nx > 1000:
             direction = 1
         distance = ((nx-x)**2 + (ny-y)**2)**0.5
-        tick += 2 + round(distance / 95)
-        yield tick, row, col, nx, ny, direction
+        tick += (1 + round(distance / 450)) if count == 0 else (2 + round(distance / 95))
+        hold = 2 if count == 0 else 5
+        yield tick, row, col, nx, ny, direction, hold
         x, y = nx, ny
-        tick += 5
+        tick += hold
 
 
-def laser_run(cells):
-    route = list(flight_plan(cells))
+def laser_run(cells, seed):
+    route = list(flight_plan(cells, seed))
     if not route:
         return ""
-    last, _, _, x, y, direction = route[-1]
+    last, _, _, x, y, direction, _ = route[-1]
     exit_x = 1220 if direction > 0 else -20
     beats = last + 5 + max(1, round(abs(exit_x-x) / 95))
     duration = beats * 120
@@ -116,7 +123,7 @@ def laser_run(cells):
 
     motion, turns, shots, rules = [], [], [], []
     departure = 0
-    for index, (beat, row, col, x, y, direction) in enumerate(route):
+    for index, (beat, row, col, x, y, direction, hold) in enumerate(route):
         # Fire toward the outer rows from inside the grid. Alternate on the middle row.
         sign = -1 if row < 3 or (row == 3 and index % 2) else 1
         angle = sign * min((45, 25, 35)[index % 3], 30 if row == 3 else 45)
@@ -124,15 +131,16 @@ def laser_run(cells):
         origin = x - direction * 96 * math.cos(radians)
         height = y - 96 * math.sin(radians)
         turns.append(f"{pct(departure)}{{transform:scaleX({direction})}}")
-        departure = beat + 5
-        # Hold position until the beam has landed and the debris has faded.
+        departure = beat + hold
+        # Hold position until the beam fades.
         motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({origin:.3f}px,{height:.3f}px)}}")
         fire = beat * 120
-        impact = fire + 144
+        beam_ms = 225 if hold == 2 else 540
+        impact = fire + round(beam_ms * 4 / 15)
         rules.append(f"#day{col}_{row}{{animation:destroy 60ms {impact}ms forwards}}")
         shots.append(
             f'<g transform="translate({origin:.3f} {height:.3f}) scale({direction} 1) rotate({angle})">'
-            f'<use display="none" class="beam" href="#ray" style="animation-delay:{fire}ms"/></g>'
+            f'<use display="none" class="beam" href="#ray" style="animation-duration:{beam_ms}ms;animation-delay:{fire}ms"/></g>'
             f'<g transform="translate({x} {y})">'
             f'<use display="none" class="burst" href="#debris" style="animation-delay:{impact}ms"/></g>'
         )
@@ -201,7 +209,8 @@ def render(days):
                 last_label=col
             cells.append((row, col, x, y, count))
             s.append(f'<g class="planet" id="day{col}_{row}"><title>{day.isoformat()}: {count} contributions</title>{planet(x,y,count)}</g>')
-        s.append(laser_run(cells))
+        # Shuffle once per calendar day so retries produce the same SVG.
+        s.append(laser_run(cells, days[-1][0].toordinal()))
     s += ['<line x1="44" y1="699" x2="1156" y2="699" stroke="#3d4956"/>',
           t(44,722,"THERMAL INDEX",11,"#e6ac48",700,space=1)]
     for ix,(n,label) in enumerate(zip([0,1,4,8,13,21],["0","1–3","4–7","8–12","13–20","21+"])):
