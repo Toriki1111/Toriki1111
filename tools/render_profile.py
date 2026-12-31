@@ -145,8 +145,6 @@ def render(days):
     frame=(ASSETS/"banners"/"frame.svg").read_text(encoding="utf-8").removesuffix("</svg>")
     layer=image_layer()
     frame=frame.replace("<!-- BACKGROUND -->",layer)
-    if layer:
-        frame=frame.replace("IMAGE SLOT / 01","")
     s=[frame,'<rect x="20" y="473" width="1160" height="263" fill="#080e16"/>',
        '<line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>',
        t(44,507,"02  /  ACTIVITY",20,"#e8e6db",700,space=1),
