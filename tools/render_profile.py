@@ -182,8 +182,6 @@ def render(days):
         s.append(t(1024,504,f"{sum(n for _,n in days):,} CONTRIBUTIONS",11,"#e8b96b",700,"middle"))
         start=days[0][0]-dt.timedelta(days=(days[0][0].weekday()+1)%7)
         x0,y0,stride=80,568,20.0
-        for yi,label in ((0,"S"),(1,"M"),(3,"W"),(5,"F")):
-            s.append(t(50,y0+yi*19+3,label,10))
         cells = []
         previous_month=None
         last_label=-9
