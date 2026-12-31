@@ -26,6 +26,16 @@ class ProfileTests(unittest.TestCase):
             self.assertAlmostEqual(first - 12, 12 / 0.70)
             self.assertAlmostEqual(second - first - 5, 12 / 0.70)
 
+    def test_month_labels_across_boundary_weeks(self):
+        for end in (dt.date(2026, 12, 31), dt.date(2024, 3, 1)):
+            days = [(end - dt.timedelta(days=i), 0) for i in reversed(range(369))]
+            root = ET.fromstring(render(days))
+            labels = [t.text for t in root.findall(".//{*}text[@y='550']")]
+            self.assertEqual(len(labels), 12)
+            self.assertEqual(len(set(labels)), 12)
+            self.assertEqual(labels[-1], end.strftime("%b").upper())
+            self.assertEqual(len(root.findall(".//{*}g[@class='planet']")), len(days))
+
     def test_exact_thresholds(self):
         self.assertEqual([planet_level(x) for x in (0,1,3,4,7,8,12,13,20,21,100)], [0,1,1,2,2,3,3,4,4,5,5])
     def test_calendar_uses_real_dates(self):

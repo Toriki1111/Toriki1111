@@ -212,13 +212,16 @@ def render(days):
         start=days[0][0]-dt.timedelta(days=(days[0][0].weekday()+1)%7)
         x0,y0,stride=80,568,20.0
         cells = []
+        # Leading boundary weeks can include the same month a year earlier.
+        end = days[-1][0]
+        first_label = end.year * 12 + end.month - 11
         previous_month=None
         last_label=-9
         for day,count in days:
             offset=(day-start).days
             col,row=divmod(offset,7)
             x,y=x0+col*stride,y0+row*19
-            if day.month!=previous_month and col-last_label>=2:
+            if day.year * 12 + day.month >= first_label and day.month != previous_month and col-last_label >= 2:
                 s.append(t(x,550,day.strftime("%b").upper(),10))
                 previous_month=day.month
                 last_label=col
@@ -240,7 +243,7 @@ def main():
     args=parser.parse_args()
     days=None if args.pending else calendar_days(query_calendar(os.environ.get("GITHUB_TOKEN")))
     svg=render(days)
-    target=ASSETS/"widgets"/"planet-flight.svg"
+    target=ASSETS/"widgets"/"planet-calendar.svg"
     with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=target.parent,delete=False) as output:
         output.write(svg)
         path=Path(output.name)
