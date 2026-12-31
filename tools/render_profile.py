@@ -1,5 +1,6 @@
 """Render a self-contained profile SVG from GitHub's contribution calendar."""
 import argparse
+from pixel import pixel_labels
 import base64
 import datetime as dt
 import json
@@ -56,17 +57,28 @@ def t(x,y,label,size=12,color="#aebbc5",weight=400,align="start",space=0):
 
 def planet(x,y,count,scale=1):
     level = planet_level(count)
-    r=5.5*scale
-    strokes=["#52606a","#53687d","#569bd0","#65c6ff","#9be6ff","#d1f5ff"]
-    result=[]
-    if level>=4:
-        result.append(f'<circle cx="{x}" cy="{y}" r="{r*1.85}" fill="#1676ff" opacity="{.16 if level==4 else .27}"/>')
-    result.append(f'<circle cx="{x}" cy="{y}" r="{r}" fill="url(#p{level})" stroke="{strokes[level]}" stroke-width="{.6*scale}"/>')
-    if level:
-        result.append(f'<path d="M{x-r*.76} {y+r*.25}Q{x} {y-r*.42} {x+r*.75} {y+r*.13}" stroke="#f6fbff" stroke-width="{.55*scale}" opacity=".25" fill="none"/>')
-    if level>=3:
-        result.append(f'<ellipse cx="{x}" cy="{y}" rx="{r*1.4}" ry="{r*.42}" transform="rotate(-25 {x} {y})" stroke="{strokes[level]}" fill="none" stroke-width="{.62*scale}" opacity=".65"/>')
-    return "".join(result)
+    return f'<use href="#planet{level}" transform="translate({x} {y}) scale({scale})"/>'
+
+
+def planet_sprites():
+    colors = [("#222d36", "#35424d", "#52606a"), ("#2c4056", "#627d96", "#99afbf"),
+              ("#275782", "#5796c6", "#afd9f8"), ("#104da1", "#228bfa", "#91e6ff"),
+              ("#1658ed", "#61caff", "#cefaff"), ("#4788fd", "#b0ecff", "#ffffff")]
+    parts = ["<defs>"]
+    for level, (shade, base, light) in enumerate(colors):
+        parts.append(f'<g id="planet{level}">')
+        if level >= 4:
+            parts.append('<path fill="#248fff" opacity=".3" d="M-5-8H5v3h3V5H5v3H-5V5h-3V-5h3Z"/>')
+        parts.extend((
+            f'<path fill="{shade}" d="M-3-5H3v2h2V3H3v2H-3V3h-2V-3h2Z"/>',
+            f'<path fill="{base}" d="M-3-5H3v6H1v2h-4V1h-2V-3h2Z"/>',
+            f'<path fill="{light}" d="M-3-3H1v2h-2v2h-2Z"/>',
+        ))
+        if level >= 3:
+            parts.append(f'<path fill="{light}" d="M-8 3h4V1h6v-2h4v-2h2v4H4v2h-6v2h-6Z"/>')
+        parts.append('</g>')
+    return ''.join(parts) + '</defs>'
+
 
 def image_layer():
     extensions={"png":"image/png","jpg":"image/jpeg","jpeg":"image/jpeg","webp":"image/webp"}
@@ -156,7 +168,7 @@ def laser_run(cells, seed):
     return "\n".join([
         '<defs><g id="ray">',
         '<path d="M0 0H96" stroke="#ff382c" stroke-width="10" opacity=".58"/>',
-        '<path d="M0 0H96" stroke="#ff733b" stroke-width="6"/>',
+        '<path d="M0 0H96" stroke="#ff733b" stroke-width="6" stroke-dasharray="7 1"/>',
         '<path d="M0 0H96" stroke="#fff9c5" stroke-width="2"/>',
         '</g><g id="debris" shape-rendering="crispEdges">',
         '<path fill="#ff803f" d="M-12-2h4v4h-4zM8-2h4v4h-4zM-2-12h4v4h-4zM-2 8h4v4h-4z"/>',
@@ -199,7 +211,7 @@ def render(days):
     frame=(ASSETS/"banners"/"frame.svg").read_text(encoding="utf-8").removesuffix("</svg>")
     layer=image_layer()
     frame=frame.replace("<!-- BACKGROUND -->",layer)
-    s=[frame,'<rect x="20" y="473" width="1160" height="263" fill="#080e16"/>',
+    s=[frame,planet_sprites(),'<rect x="20" y="473" width="1160" height="263" fill="#080e16"/>',
        '<line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>',
        t(44,507,"02  /  ACTIVITY",20,"#e8e6db",700,space=1),
        '<rect x="896" y="486" width="260" height="27" fill="none" stroke="#475460"/>']
@@ -237,7 +249,7 @@ def render(days):
         x=228+ix*140
         s.extend((planet(x,716,n,1.1),t(x+13,720,label,10)))
     s.extend((t(1156,720,"COOL → BLUE-HOT",11,"#8bbcf7",700,"end",1),"</svg>"))
-    return "\n".join(s)+"\n"
+    return pixel_labels("\n".join(s)+"\n")
 
 def main():
     parser=argparse.ArgumentParser()
@@ -245,7 +257,7 @@ def main():
     args=parser.parse_args()
     days=None if args.pending else calendar_days(query_calendar(os.environ.get("GITHUB_TOKEN")))
     svg=render(days)
-    target=ASSETS/"widgets"/"slow-mist-calendar.svg"
+    target=ASSETS/"widgets"/"pixel-orbit.svg"
     with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=target.parent,delete=False) as output:
         output.write(svg)
         path=Path(output.name)
