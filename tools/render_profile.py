@@ -102,8 +102,7 @@ def snack_run(cells):
         return ""
     last, _, _, x, y, direction = route[-1]
     exit_x = 1220 if direction > 0 else -20
-    end = last + 5 + round(abs(exit_x-x) / 95)
-    beats = end + 14
+    beats = last + 5 + max(1, round(abs(exit_x-x) / 95))
     duration = beats * 120
 
     def pct(beat):
@@ -116,26 +115,26 @@ def snack_run(cells):
         departure = beat + (5 if beat == last else 1)
         motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({x}px,{y}px)}}")
         fades.append(f"@keyframes eat{index}{{0%,{pct(beat-.15)}{{opacity:1}}"
-                     f"{pct(beat+.25)},{pct(end+4)}{{opacity:0}}100%{{opacity:1}}}}")
+                     f"{pct(beat+.25)},100%{{opacity:0}}}}")
         rules.append(f"#day{col}_{row}{{animation-name:eat{index}}}")
     return "\n".join([
         "<style>",
         "#runner{display:none}",
         "@media (prefers-reduced-motion:no-preference){",
-        f".planet,#runner{{animation:{duration}ms linear infinite}}",
+        f".planet,#runner{{animation:{duration}ms linear forwards}}",
         *rules, *fades,
-        ".jaw{animation:chew 120ms linear infinite;transform-origin:-6px 1px}",
+        f".jaw{{animation:chew 120ms linear {beats};transform-origin:-6px 1px}}",
         "@keyframes chew{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1.45)}}",
-        ".plume{animation:burn 120ms steps(2) alternate infinite;transform-origin:-16px 5px}",
+        f".plume{{animation:burn 120ms steps(2) alternate {beats};transform-origin:-16px 5px}}",
         "@keyframes burn{to{transform:scaleX(.55)}}",
-        f"#ship{{animation:face {duration}ms steps(1,end) infinite}}",
+        f"#ship{{animation:face {duration}ms steps(1,end) forwards}}",
         "@keyframes face{", *turns, "}",
         "#runner{display:inline;animation-name:run}",
         "@keyframes run{",
         f"0%,{pct(12)}{{transform:translate(24px,568px);opacity:0}}",
         f"{pct(route[0][0])},{pct(last+5)}{{opacity:1}}",
         *motion,
-        f"{pct(end)},100%{{transform:translate({exit_x}px,{y}px);opacity:0}}",
+        f"100%{{transform:translate({exit_x}px,{y}px);opacity:0}}",
         "}}",
         "</style>",
         '<g id="runner" display="none"><g id="ship"><use href="#rocket"/></g></g>',
