@@ -26,8 +26,8 @@
 <rect x="20" y="20" width="1160" height="716" fill="none" stroke="#59636b" stroke-width="1" />
 <rect x="20" y="20" width="1160" height="56" fill="#e8e6db" stroke="none" stroke-width="1" />
 <rect x="20" y="20" width="12" height="56" fill="#e6ac48" stroke="none" stroke-width="1" />
-<text x="48" y="55" fill="#222b31" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1" >TORIKI  /  PERSONAL ARCHIVE</text>
-<text x="1155" y="55" fill="#48565d" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" letter-spacing="1" text-anchor="end">ORBITAL INTERFACE   //   01</text>
+<text x="44" y="55" fill="#222b31" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1" >TORIKI  /  PERSONAL ARCHIVE</text>
+<text x="1156" y="55" fill="#48565d" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" letter-spacing="1" text-anchor="end">ORBITAL INTERFACE   //   01</text>
 <path stroke="#5c7f71" stroke-width="7" d="M20 79.5H407"/>
 <path stroke="#802823" stroke-width="7" d="M407 79.5H793"/>
 <path stroke="#ba8530" stroke-width="7" d="M793 79.5H1180"/>
@@ -89,22 +89,22 @@
 <path fill="#f5eddc" opacity=".84" transform="translate(487 397)" d="M-2-6h4v4h4v4h-4v4h-4v-4h-4v-4h4Z"/>
 </g></g>
 <!-- BACKGROUND -->
-<text x="48" y="120" fill="#f5eddc" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">STANDING BY ...</text>
-<path fill="#b2653b" d="M33 110h9v9h-9z"/>
-<text x="48" y="449" fill="#aaa397" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1.5">01 / OBSERVATION FIELD</text>
+<text x="62" y="120" fill="#f5eddc" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">STANDING BY ...</text>
+<path fill="#b2653b" d="M44 110h9v9h-9z"/>
+<text x="44" y="449" fill="#aaa397" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1.5">01 / OBSERVATION FIELD</text>
 <rect x="662" y="96" width="494" height="357" fill="#11171d" stroke="#6c787f" stroke-width="1" opacity=".97"/>
 <rect x="662" y="96" width="494" height="36" fill="#c8c8bc" stroke="none" stroke-width="1" />
 <rect x="662" y="96" width="7" height="36" fill="#e7ac48" stroke="none" stroke-width="1" />
-<text x="682" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3" >OPERATOR // PROFILE</text>
-<text x="1138" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="1" text-anchor="end">FILE 001</text>
-<text x="685" y="196" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" letter-spacing="3" >TORIKI</text>
-<text x="688" y="225" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="16">Welcome to my little corner of GitHub.</text>
-<line x1="686" y1="245" x2="1130" y2="245" stroke="#5b666e" stroke-width="1" />
+<text x="686" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3" >OPERATOR // PROFILE</text>
+<text x="1132" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="1" text-anchor="end">FILE 001</text>
+<text x="686" y="196" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" letter-spacing="3" >TORIKI</text>
+<text x="686" y="225" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="16">Welcome to my little corner of GitHub.</text>
+<line x1="686" y1="245" x2="1132" y2="245" stroke="#5b666e" stroke-width="1" />
 <text x="686" y="278" fill="#a0abb2" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">STACK</text>
-<text x="785" y="278" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">Python</text>
-<text x="785" y="312" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">C++</text>
-<text x="785" y="346" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">TypeScript</text>
-<line x1="686" y1="375" x2="1130" y2="375" stroke="#44515a" stroke-width="1" />
+<text x="786" y="278" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">Python</text>
+<text x="786" y="312" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">C++</text>
+<text x="786" y="346" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">TypeScript</text>
+<line x1="686" y1="375" x2="1132" y2="375" stroke="#44515a" stroke-width="1" />
 <text x="686" y="402" fill="#a0abb2" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="2" >ID</text>
-<text x="785" y="402" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" letter-spacing="0" >@Toriki1111</text>
+<text x="786" y="402" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" letter-spacing="0" >@Toriki1111</text>
 </svg>

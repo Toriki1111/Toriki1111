@@ -26,8 +26,8 @@
 <rect x="20" y="20" width="1160" height="716" fill="none" stroke="#59636b" stroke-width="1" />
 <rect x="20" y="20" width="1160" height="56" fill="#e8e6db" stroke="none" stroke-width="1" />
 <rect x="20" y="20" width="12" height="56" fill="#e6ac48" stroke="none" stroke-width="1" />
-<text x="48" y="55" fill="#222b31" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1" >TORIKI  /  PERSONAL ARCHIVE</text>
-<text x="1155" y="55" fill="#48565d" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" letter-spacing="1" text-anchor="end">ORBITAL INTERFACE   //   01</text>
+<text x="44" y="55" fill="#222b31" font-family="Arial, Helvetica, sans-serif" font-size="18" font-weight="700" letter-spacing="1" >TORIKI  /  PERSONAL ARCHIVE</text>
+<text x="1156" y="55" fill="#48565d" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="400" letter-spacing="1" text-anchor="end">ORBITAL INTERFACE   //   01</text>
 <path stroke="#5c7f71" stroke-width="7" d="M20 79.5H407"/>
 <path stroke="#802823" stroke-width="7" d="M407 79.5H793"/>
 <path stroke="#ba8530" stroke-width="7" d="M793 79.5H1180"/>
@@ -89,36 +89,47 @@
 <path fill="#f5eddc" opacity=".84" transform="translate(487 397)" d="M-2-6h4v4h4v4h-4v4h-4v-4h-4v-4h4Z"/>
 </g></g>
 
-<text x="48" y="120" fill="#f5eddc" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">STANDING BY ...</text>
-<path fill="#b2653b" d="M33 110h9v9h-9z"/>
-<text x="48" y="449" fill="#aaa397" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1.5">01 / OBSERVATION FIELD</text>
+<text x="62" y="120" fill="#f5eddc" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">STANDING BY ...</text>
+<path fill="#b2653b" d="M44 110h9v9h-9z"/>
+<text x="44" y="449" fill="#aaa397" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="1.5">01 / OBSERVATION FIELD</text>
 <rect x="662" y="96" width="494" height="357" fill="#11171d" stroke="#6c787f" stroke-width="1" opacity=".97"/>
 <rect x="662" y="96" width="494" height="36" fill="#c8c8bc" stroke="none" stroke-width="1" />
 <rect x="662" y="96" width="7" height="36" fill="#e7ac48" stroke="none" stroke-width="1" />
-<text x="682" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3" >OPERATOR // PROFILE</text>
-<text x="1138" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="1" text-anchor="end">FILE 001</text>
-<text x="685" y="196" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" letter-spacing="3" >TORIKI</text>
-<text x="688" y="225" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="16">Welcome to my little corner of GitHub.</text>
-<line x1="686" y1="245" x2="1130" y2="245" stroke="#5b666e" stroke-width="1" />
+<text x="686" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3" >OPERATOR // PROFILE</text>
+<text x="1132" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="1" text-anchor="end">FILE 001</text>
+<text x="686" y="196" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="64" font-weight="700" letter-spacing="3" >TORIKI</text>
+<text x="686" y="225" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="16">Welcome to my little corner of GitHub.</text>
+<line x1="686" y1="245" x2="1132" y2="245" stroke="#5b666e" stroke-width="1" />
 <text x="686" y="278" fill="#a0abb2" font-family="Arial, Helvetica, sans-serif" font-size="12" letter-spacing="2">STACK</text>
-<text x="785" y="278" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">Python</text>
-<text x="785" y="312" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">C++</text>
-<text x="785" y="346" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">TypeScript</text>
-<line x1="686" y1="375" x2="1130" y2="375" stroke="#44515a" stroke-width="1" />
+<text x="786" y="278" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">Python</text>
+<text x="786" y="312" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">C++</text>
+<text x="786" y="346" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="18">TypeScript</text>
+<line x1="686" y1="375" x2="1132" y2="375" stroke="#44515a" stroke-width="1" />
 <text x="686" y="402" fill="#a0abb2" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="2" >ID</text>
-<text x="785" y="402" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" letter-spacing="0" >@Toriki1111</text>
+<text x="786" y="402" fill="#e7e5d9" font-family="Arial, Helvetica, sans-serif" font-size="17" font-weight="400" letter-spacing="0" >@Toriki1111</text>
 
 <rect x="20" y="473" width="1160" height="263" fill="#080e16"/>
 <line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>
 <text x="44" y="507" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="1">02  /  ACTIVITY</text>
 <text x="44" y="526" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">ONE PLANET PER DAY  ·  BRIGHTER BLUE MEANS MORE CONTRIBUTIONS</text>
-<rect x="895" y="486" width="259" height="27" fill="none" stroke="#475460"/>
-<text x="1024" y="504" fill="#e8b96b" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0">349 CONTRIBUTIONS</text>
+<rect x="896" y="486" width="260" height="27" fill="none" stroke="#475460"/>
+<text x="1026" y="504" fill="#e8b96b" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0">349 CONTRIBUTIONS</text>
+<text x="114.167" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">JAN</text>
+<text x="202.5" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">FEB</text>
+<text x="290.833" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">MAR</text>
+<text x="379.167" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">APR</text>
+<text x="467.5" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">MAY</text>
+<text x="555.833" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">JUN</text>
+<text x="644.167" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">JUL</text>
+<text x="732.5" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">AUG</text>
+<text x="820.833" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">SEP</text>
+<text x="909.167" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">OCT</text>
+<text x="997.5" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">NOV</text>
+<text x="1085.833" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="400" text-anchor="middle" letter-spacing="0">DEC</text>
 <g class="planet" id="day0_0"><title>2025-12-28: 0 contributions</title><circle cx="80.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day0_1"><title>2025-12-29: 0 contributions</title><circle cx="80.0" cy="587" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day0_2"><title>2025-12-30: 0 contributions</title><circle cx="80.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day0_3"><title>2025-12-31: 0 contributions</title><circle cx="80.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="80.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">JAN</text>
 <g class="planet" id="day0_4"><title>2026-01-01: 0 contributions</title><circle cx="80.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day0_5"><title>2026-01-02: 0 contributions</title><circle cx="80.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day0_6"><title>2026-01-03: 0 contributions</title><circle cx="80.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -150,7 +161,6 @@
 <g class="planet" id="day4_4"><title>2026-01-29: 0 contributions</title><circle cx="160.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day4_5"><title>2026-01-30: 0 contributions</title><circle cx="160.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day4_6"><title>2026-01-31: 0 contributions</title><circle cx="160.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="180.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">FEB</text>
 <g class="planet" id="day5_0"><title>2026-02-01: 0 contributions</title><circle cx="180.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day5_1"><title>2026-02-02: 0 contributions</title><circle cx="180.0" cy="587" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day5_2"><title>2026-02-03: 0 contributions</title><circle cx="180.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -179,7 +189,6 @@
 <g class="planet" id="day8_4"><title>2026-02-26: 0 contributions</title><circle cx="240.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day8_5"><title>2026-02-27: 0 contributions</title><circle cx="240.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day8_6"><title>2026-02-28: 0 contributions</title><circle cx="240.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="260.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">MAR</text>
 <g class="planet" id="day9_0"><title>2026-03-01: 0 contributions</title><circle cx="260.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day9_1"><title>2026-03-02: 0 contributions</title><circle cx="260.0" cy="587" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day9_2"><title>2026-03-03: 0 contributions</title><circle cx="260.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -211,7 +220,6 @@
 <g class="planet" id="day13_0"><title>2026-03-29: 8 contributions</title><circle cx="340.0" cy="568" r="5.5" fill="url(#p3)" stroke="#65c6ff" stroke-width="0.6"/><path d="M335.82 569.375Q340.0 565.69 344.125 568.715" stroke="#f6fbff" stroke-width="0.55" opacity=".25" fill="none"/><ellipse cx="340.0" cy="568" rx="7.699999999999999" ry="2.31" transform="rotate(-25 340.0 568)" stroke="#65c6ff" fill="none" stroke-width="0.62" opacity=".65"/></g>
 <g class="planet" id="day13_1"><title>2026-03-30: 0 contributions</title><circle cx="340.0" cy="587" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day13_2"><title>2026-03-31: 0 contributions</title><circle cx="340.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="340.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">APR</text>
 <g class="planet" id="day13_3"><title>2026-04-01: 0 contributions</title><circle cx="340.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day13_4"><title>2026-04-02: 0 contributions</title><circle cx="340.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day13_5"><title>2026-04-03: 0 contributions</title><circle cx="340.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -242,7 +250,6 @@
 <g class="planet" id="day17_2"><title>2026-04-28: 0 contributions</title><circle cx="420.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day17_3"><title>2026-04-29: 0 contributions</title><circle cx="420.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day17_4"><title>2026-04-30: 0 contributions</title><circle cx="420.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="420.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">MAY</text>
 <g class="planet" id="day17_5"><title>2026-05-01: 0 contributions</title><circle cx="420.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day17_6"><title>2026-05-02: 0 contributions</title><circle cx="420.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day18_0"><title>2026-05-03: 0 contributions</title><circle cx="440.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -274,7 +281,6 @@
 <g class="planet" id="day21_5"><title>2026-05-29: 0 contributions</title><circle cx="500.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day21_6"><title>2026-05-30: 0 contributions</title><circle cx="500.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day22_0"><title>2026-05-31: 0 contributions</title><circle cx="520.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="520.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">JUN</text>
 <g class="planet" id="day22_1"><title>2026-06-01: 0 contributions</title><circle cx="520.0" cy="587" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day22_2"><title>2026-06-02: 0 contributions</title><circle cx="520.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day22_3"><title>2026-06-03: 0 contributions</title><circle cx="520.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -305,7 +311,6 @@
 <g class="planet" id="day26_0"><title>2026-06-28: 0 contributions</title><circle cx="600.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day26_1"><title>2026-06-29: 0 contributions</title><circle cx="600.0" cy="587" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day26_2"><title>2026-06-30: 0 contributions</title><circle cx="600.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="600.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">JUL</text>
 <g class="planet" id="day26_3"><title>2026-07-01: 0 contributions</title><circle cx="600.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day26_4"><title>2026-07-02: 0 contributions</title><circle cx="600.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day26_5"><title>2026-07-03: 0 contributions</title><circle cx="600.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -337,7 +342,6 @@
 <g class="planet" id="day30_3"><title>2026-07-29: 0 contributions</title><circle cx="680.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day30_4"><title>2026-07-30: 0 contributions</title><circle cx="680.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day30_5"><title>2026-07-31: 0 contributions</title><circle cx="680.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="680.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">AUG</text>
 <g class="planet" id="day30_6"><title>2026-08-01: 0 contributions</title><circle cx="680.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day31_0"><title>2026-08-02: 9 contributions</title><circle cx="700.0" cy="568" r="5.5" fill="url(#p3)" stroke="#65c6ff" stroke-width="0.6"/><path d="M695.82 569.375Q700.0 565.69 704.125 568.715" stroke="#f6fbff" stroke-width="0.55" opacity=".25" fill="none"/><ellipse cx="700.0" cy="568" rx="7.699999999999999" ry="2.31" transform="rotate(-25 700.0 568)" stroke="#65c6ff" fill="none" stroke-width="0.62" opacity=".65"/></g>
 <g class="planet" id="day31_1"><title>2026-08-03: 0 contributions</title><circle cx="700.0" cy="587" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -369,7 +373,6 @@
 <g class="planet" id="day34_6"><title>2026-08-29: 0 contributions</title><circle cx="760.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day35_0"><title>2026-08-30: 0 contributions</title><circle cx="780.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day35_1"><title>2026-08-31: 3 contributions</title><circle cx="780.0" cy="587" r="5.5" fill="url(#p1)" stroke="#53687d" stroke-width="0.6"/><path d="M775.82 588.375Q780.0 584.69 784.125 587.715" stroke="#f6fbff" stroke-width="0.55" opacity=".25" fill="none"/></g>
-<text x="780.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">SEP</text>
 <g class="planet" id="day35_2"><title>2026-09-01: 1 contributions</title><circle cx="780.0" cy="606" r="5.5" fill="url(#p1)" stroke="#53687d" stroke-width="0.6"/><path d="M775.82 607.375Q780.0 603.69 784.125 606.715" stroke="#f6fbff" stroke-width="0.55" opacity=".25" fill="none"/></g>
 <g class="planet" id="day35_3"><title>2026-09-02: 0 contributions</title><circle cx="780.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day35_4"><title>2026-09-03: 0 contributions</title><circle cx="780.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -400,7 +403,6 @@
 <g class="planet" id="day39_1"><title>2026-09-28: 2 contributions</title><circle cx="860.0" cy="587" r="5.5" fill="url(#p1)" stroke="#53687d" stroke-width="0.6"/><path d="M855.82 588.375Q860.0 584.69 864.125 587.715" stroke="#f6fbff" stroke-width="0.55" opacity=".25" fill="none"/></g>
 <g class="planet" id="day39_2"><title>2026-09-29: 10 contributions</title><circle cx="860.0" cy="606" r="5.5" fill="url(#p3)" stroke="#65c6ff" stroke-width="0.6"/><path d="M855.82 607.375Q860.0 603.69 864.125 606.715" stroke="#f6fbff" stroke-width="0.55" opacity=".25" fill="none"/><ellipse cx="860.0" cy="606" rx="7.699999999999999" ry="2.31" transform="rotate(-25 860.0 606)" stroke="#65c6ff" fill="none" stroke-width="0.62" opacity=".65"/></g>
 <g class="planet" id="day39_3"><title>2026-09-30: 0 contributions</title><circle cx="860.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="860.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">OCT</text>
 <g class="planet" id="day39_4"><title>2026-10-01: 0 contributions</title><circle cx="860.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day39_5"><title>2026-10-02: 0 contributions</title><circle cx="860.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day39_6"><title>2026-10-03: 0 contributions</title><circle cx="860.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -432,7 +434,6 @@
 <g class="planet" id="day43_4"><title>2026-10-29: 0 contributions</title><circle cx="940.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day43_5"><title>2026-10-30: 0 contributions</title><circle cx="940.0" cy="663" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day43_6"><title>2026-10-31: 0 contributions</title><circle cx="940.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="960.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">NOV</text>
 <g class="planet" id="day44_0"><title>2026-11-01: 0 contributions</title><circle cx="960.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day44_1"><title>2026-11-02: 2 contributions</title><circle cx="960.0" cy="587" r="5.5" fill="url(#p1)" stroke="#53687d" stroke-width="0.6"/><path d="M955.82 588.375Q960.0 584.69 964.125 587.715" stroke="#f6fbff" stroke-width="0.55" opacity=".25" fill="none"/></g>
 <g class="planet" id="day44_2"><title>2026-11-03: 0 contributions</title><circle cx="960.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -463,7 +464,6 @@
 <g class="planet" id="day47_6"><title>2026-11-28: 0 contributions</title><circle cx="1020.0" cy="682" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day48_0"><title>2026-11-29: 0 contributions</title><circle cx="1040.0" cy="568" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day48_1"><title>2026-11-30: 0 contributions</title><circle cx="1040.0" cy="587" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
-<text x="1040.0" y="550" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">DEC</text>
 <g class="planet" id="day48_2"><title>2026-12-01: 0 contributions</title><circle cx="1040.0" cy="606" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day48_3"><title>2026-12-02: 0 contributions</title><circle cx="1040.0" cy="625" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
 <g class="planet" id="day48_4"><title>2026-12-03: 0 contributions</title><circle cx="1040.0" cy="644" r="5.5" fill="url(#p0)" stroke="#52606a" stroke-width="0.6"/></g>
@@ -4960,18 +4960,18 @@
 </style>
 <g id="runner" display="none"><g id="ship"><g id="aim"><use class="beam" href="#ray"/><g transform="translate(96 0)"><use class="burst" href="#debris"/></g></g><use href="#rocket"/><path fill="#ffe189" d="M-6-2h7v4h-7z"/></g></g>
 <line x1="44" y1="699" x2="1156" y2="699" stroke="#3d4956"/>
-<text x="44" y="722" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1">THERMAL INDEX</text>
-<circle cx="191" cy="716" r="6.050000000000001" fill="url(#p0)" stroke="#52606a" stroke-width="0.66"/>
-<text x="204" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">0</text>
-<circle cx="284" cy="716" r="6.050000000000001" fill="url(#p1)" stroke="#53687d" stroke-width="0.66"/><path d="M279.402 717.5125Q284 713.459 288.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/>
-<text x="297" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">1–3</text>
-<circle cx="377" cy="716" r="6.050000000000001" fill="url(#p2)" stroke="#569bd0" stroke-width="0.66"/><path d="M372.402 717.5125Q377 713.459 381.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/>
-<text x="390" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">4–7</text>
-<circle cx="470" cy="716" r="6.050000000000001" fill="url(#p3)" stroke="#65c6ff" stroke-width="0.66"/><path d="M465.402 717.5125Q470 713.459 474.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="470" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 470 716)" stroke="#65c6ff" fill="none" stroke-width="0.682" opacity=".65"/>
-<text x="483" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">8–12</text>
-<circle cx="563" cy="716" r="11.192500000000003" fill="#1676ff" opacity="0.16"/><circle cx="563" cy="716" r="6.050000000000001" fill="url(#p4)" stroke="#9be6ff" stroke-width="0.66"/><path d="M558.402 717.5125Q563 713.459 567.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="563" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 563 716)" stroke="#9be6ff" fill="none" stroke-width="0.682" opacity=".65"/>
-<text x="576" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">13–20</text>
-<circle cx="656" cy="716" r="11.192500000000003" fill="#1676ff" opacity="0.27"/><circle cx="656" cy="716" r="6.050000000000001" fill="url(#p5)" stroke="#d1f5ff" stroke-width="0.66"/><path d="M651.402 717.5125Q656 713.459 660.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="656" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 656 716)" stroke="#d1f5ff" fill="none" stroke-width="0.682" opacity=".65"/>
-<text x="669" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">21+</text>
-<text x="1150" y="722" fill="#8bbcf7" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="end" letter-spacing="1">COOL → BLUE-HOT</text>
+<text x="44" y="720" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1">THERMAL INDEX</text>
+<circle cx="228" cy="716" r="6.050000000000001" fill="url(#p0)" stroke="#52606a" stroke-width="0.66"/>
+<text x="241" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">0</text>
+<circle cx="368" cy="716" r="6.050000000000001" fill="url(#p1)" stroke="#53687d" stroke-width="0.66"/><path d="M363.402 717.5125Q368 713.459 372.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/>
+<text x="381" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">1–3</text>
+<circle cx="508" cy="716" r="6.050000000000001" fill="url(#p2)" stroke="#569bd0" stroke-width="0.66"/><path d="M503.402 717.5125Q508 713.459 512.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/>
+<text x="521" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">4–7</text>
+<circle cx="648" cy="716" r="6.050000000000001" fill="url(#p3)" stroke="#65c6ff" stroke-width="0.66"/><path d="M643.402 717.5125Q648 713.459 652.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="648" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 648 716)" stroke="#65c6ff" fill="none" stroke-width="0.682" opacity=".65"/>
+<text x="661" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">8–12</text>
+<circle cx="788" cy="716" r="11.192500000000003" fill="#1676ff" opacity="0.16"/><circle cx="788" cy="716" r="6.050000000000001" fill="url(#p4)" stroke="#9be6ff" stroke-width="0.66"/><path d="M783.402 717.5125Q788 713.459 792.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="788" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 788 716)" stroke="#9be6ff" fill="none" stroke-width="0.682" opacity=".65"/>
+<text x="801" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">13–20</text>
+<circle cx="928" cy="716" r="11.192500000000003" fill="#1676ff" opacity="0.27"/><circle cx="928" cy="716" r="6.050000000000001" fill="url(#p5)" stroke="#d1f5ff" stroke-width="0.66"/><path d="M923.402 717.5125Q928 713.459 932.5375 716.7865" stroke="#f6fbff" stroke-width="0.6050000000000001" opacity=".25" fill="none"/><ellipse cx="928" cy="716" rx="8.47" ry="2.5410000000000004" transform="rotate(-25 928 716)" stroke="#d1f5ff" fill="none" stroke-width="0.682" opacity=".65"/>
+<text x="941" y="720" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">21+</text>
+<text x="1156" y="720" fill="#8bbcf7" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="end" letter-spacing="1">COOL → BLUE-HOT</text>
 </svg>

@@ -203,38 +203,41 @@ def render(days):
        '<line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>',
        t(44,507,"02  /  ACTIVITY",20,"#e8e6db",700,space=1),
        t(44,526,"ONE PLANET PER DAY  ·  BRIGHTER BLUE MEANS MORE CONTRIBUTIONS",10),
-       '<rect x="895" y="486" width="259" height="27" fill="none" stroke="#475460"/>']
+       '<rect x="896" y="486" width="260" height="27" fill="none" stroke="#475460"/>']
     if days is None:
-        s += [t(1024,504,"AWAITING GITHUB DATA",11,"#e8b96b",700,"middle"),
+        s += [t(1026,504,"AWAITING GITHUB DATA",11,"#e8b96b",700,"middle"),
               t(600,614,"The calendar will appear after the first successful refresh.",15,"#aebbc5",400,"middle")]
     else:
-        s.append(t(1024,504,f"{sum(n for _,n in days):,} CONTRIBUTIONS",11,"#e8b96b",700,"middle"))
+        s.append(t(1026,504,f"{sum(n for _,n in days):,} CONTRIBUTIONS",11,"#e8b96b",700,"middle"))
         start=days[0][0]-dt.timedelta(days=(days[0][0].weekday()+1)%7)
         x0,y0,stride=80,568,20.0
         cells = []
         # Leading boundary weeks can include the same month a year earlier.
         end = days[-1][0]
         first_label = end.year * 12 + end.month - 11
-        previous_month=None
-        last_label=-9
+        months = list(dict.fromkeys(
+            day.strftime("%b").upper() for day, _ in days
+            if day.year * 12 + day.month >= first_label
+        ))
+        # The heading uses equal slots while the calendar retains its weekly grid.
+        width = ((end - start).days // 7 + 1) * stride
+        for index, label in enumerate(months):
+            center = x0 - stride / 2 + (index + 0.5) * width / len(months)
+            s.append(t(round(center, 3), 550, label, 11, align="middle"))
         for day,count in days:
             offset=(day-start).days
             col,row=divmod(offset,7)
             x,y=x0+col*stride,y0+row*19
-            if day.year * 12 + day.month >= first_label and day.month != previous_month and col-last_label >= 2:
-                s.append(t(x,550,day.strftime("%b").upper(),10))
-                previous_month=day.month
-                last_label=col
             cells.append((row, col, x, y, count))
             s.append(f'<g class="planet" id="day{col}_{row}"><title>{day.isoformat()}: {count} contributions</title>{planet(x,y,count)}</g>')
         # Shuffle once per calendar day so retries produce the same SVG.
         s.append(laser_run(cells, days[-1][0].toordinal()))
     s += ['<line x1="44" y1="699" x2="1156" y2="699" stroke="#3d4956"/>',
-          t(44,722,"THERMAL INDEX",11,"#e6ac48",700,space=1)]
+          t(44,720,"THERMAL INDEX",11,"#e6ac48",700,space=1)]
     for ix,(n,label) in enumerate(zip([0,1,4,8,13,21],["0","1–3","4–7","8–12","13–20","21+"])):
-        x=191+ix*93
+        x=228+ix*140
         s.extend((planet(x,716,n,1.1),t(x+13,720,label,10)))
-    s.extend((t(1150,722,"COOL → BLUE-HOT",11,"#8bbcf7",700,"end",1),"</svg>"))
+    s.extend((t(1156,720,"COOL → BLUE-HOT",11,"#8bbcf7",700,"end",1),"</svg>"))
     return "\n".join(s)+"\n"
 
 def main():
@@ -243,7 +246,7 @@ def main():
     args=parser.parse_args()
     days=None if args.pending else calendar_days(query_calendar(os.environ.get("GITHUB_TOKEN")))
     svg=render(days)
-    target=ASSETS/"widgets"/"planet-calendar.svg"
+    target=ASSETS/"widgets"/"activity-grid.svg"
     with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=target.parent,delete=False) as output:
         output.write(svg)
         path=Path(output.name)

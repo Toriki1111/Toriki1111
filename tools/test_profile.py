@@ -30,7 +30,12 @@ class ProfileTests(unittest.TestCase):
         for end in (dt.date(2026, 12, 31), dt.date(2024, 3, 1)):
             days = [(end - dt.timedelta(days=i), 0) for i in reversed(range(369))]
             root = ET.fromstring(render(days))
-            labels = [t.text for t in root.findall(".//{*}text[@y='550']")]
+            headings = root.findall(".//{*}text[@y='550']")
+            labels = [t.text for t in headings]
+            self.assertTrue(all(t.get("text-anchor") == "middle" for t in headings))
+            xs = [float(t.get("x")) for t in headings]
+            for left, right in zip(xs, xs[1:]):
+                self.assertAlmostEqual(right - left, (xs[-1] - xs[0]) / 11, delta=.002)
             self.assertEqual(len(labels), 12)
             self.assertEqual(len(set(labels)), 12)
             self.assertEqual(labels[-1], end.strftime("%b").upper())

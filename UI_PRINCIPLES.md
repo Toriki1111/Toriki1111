@@ -13,7 +13,7 @@ The first frame should tell visitors who Toriki is and how to read the calendar.
 
 Use **02 / ACTIVITY** above seven rows of planets. Keep weekday initials out of the left margin. Use one planet per date returned by GitHub, including zero days and partial weeks. Preserve the date and count in its SVG title.
 
-Label the latest twelve calendar months in chronological order, ending with the month of the last returned date. Each name appears at most once. For a range from 28 December 2025 through 31 December 2026, show JAN through DEC and retain the four earlier December days without a second DEC label.
+Label the latest twelve calendar months in chronological order, ending with the month of the last returned date. Center each name in an equal-width slot across the weekly grid. Each name appears at most once. For a range from 28 December 2025 through 31 December 2026, show JAN through DEC and retain the four earlier December days without a second DEC label.
 
 | Daily contributions | Appearance |
 | --- | --- |
@@ -47,7 +47,7 @@ Use self-contained SVG and CSS that work inside a GitHub README image. Under red
 
 ## Verify changes where visitors see them
 
-- Edit the [banner](assets/banners/frame.svg) for scenery and profile text, or the [renderer](tools/render_profile.py) for calendar layout and motion. The [published SVG](assets/widgets/planet-calendar.svg) is generated. Manual edits to it alone disappear on refresh.
+- Edit the [banner](assets/banners/frame.svg) for scenery and profile text, or the [renderer](tools/render_profile.py) for calendar layout and motion. The [published SVG](assets/widgets/activity-grid.svg) is generated. Manual edits to it alone disappear on refresh.
 - Run `python3 -m unittest discover -s tools -v` and `git diff --check`. Add regression tests for changes to calendar boundaries, ordering or timing.
 - For visual edits, inspect the SVG as an embedded image. Check the first shot, the transition from zero to positive days, the final frame and reduced motion. Confirm that all dates appear exactly once in the firing order.
 - After publishing a visual change, follow the image URL in the [public profile](https://github.com/Toriki1111) and compare the served SVG with the intended revision. GitHub can cache the profile HTML and image separately. If the asset path changes, update the README image, replay link, renderer, [refresh workflow](.github/workflows/orbital-profile.yml) and this guide together.
