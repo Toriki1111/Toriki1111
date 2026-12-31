@@ -39,7 +39,7 @@ Keep the total and legend visible throughout the flight. An impact hides a plane
 | Pause at each target | 600 ms, including zero days |
 | Laser | 540 ms, with impact at 144 ms |
 | Rocket exhaust | 30 animation steps per second |
-| Background | Four parallax layers traverse in 16 seconds. A tinted cloud drifts over the scene in 56 seconds at up to 10% opacity, leaving text untouched. |
+| Background | Four parallax layers traverse in 16 seconds. A tinted cloud drifts diagonally down-left in 56 seconds at up to 1% opacity, leaving text untouched. |
 
 Keep travel speed, shot timing and visual smoothness independent. A longer route should take longer. Preserve these settings when changing target order or optimizing rendering. Actual frame rate depends on the browser and device.
 
