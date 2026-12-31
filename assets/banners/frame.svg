@@ -1,6 +1,13 @@
 <svg shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg" width="1200" height="756" viewBox="0 0 1200 756">
 <title>Toriki orbital archive</title><desc>Personal developer profile and GitHub contribution calendar.</desc>
-<defs><clipPath id="heroClip"><rect x="20" y="76" width="1160" height="397"/></clipPath></defs>
+<defs><clipPath id="heroClip"><rect x="20" y="76" width="1160" height="397"/></clipPath>
+<radialGradient id="p0" cx="30%" cy="24%" r="80%"><stop stop-color="#46525b"/><stop offset="1" stop-color="#192127"/></radialGradient>
+<radialGradient id="p1" cx="30%" cy="24%" r="80%"><stop stop-color="#8091a2"/><stop offset="1" stop-color="#253542"/></radialGradient>
+<radialGradient id="p2" cx="30%" cy="24%" r="80%"><stop stop-color="#a9d3ed"/><stop offset="1" stop-color="#31658f"/></radialGradient>
+<radialGradient id="p3" cx="30%" cy="24%" r="80%"><stop stop-color="#a9e7ff"/><stop offset="1" stop-color="#1162bf"/></radialGradient>
+<radialGradient id="p4" cx="30%" cy="24%" r="80%"><stop stop-color="#bff2ff"/><stop offset="1" stop-color="#1660f0"/></radialGradient>
+<radialGradient id="p5" cx="30%" cy="24%" r="80%"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#2174ff"/></radialGradient>
+</defs>
 <defs>
   <g id="rocket" shape-rendering="crispEdges" transform="scale(2)">
     <g class="plume"><path fill="#219fff" d="M-19 4h3v3h-3v-1h-3v-1h3z"/><path fill="#adffff" d="M-19 5h3v1h-3z"/></g>
