@@ -28,7 +28,8 @@
 <style>
 @media (prefers-reduced-motion:no-preference){
   #distant,#satellite,#horizon,#foreground{animation:pan 16s ease-in-out infinite alternate}
-  #nebula{--dx:1040px;--dy:-50px;animation:pan 56s ease-in-out -18s infinite alternate}
+  #nebula{animation:drift 56s linear -18s infinite}
+  @keyframes drift{from{transform:translate(540px,-260px);opacity:0}12%,88%{opacity:.10}to{transform:translate(-360px,260px);opacity:0}}
   #satellite{--dx:-60px;--dy:14px}
   #horizon{--dx:-97px;--dy:-22px}
   #foreground{--dx:-156px;--dy:28px}
