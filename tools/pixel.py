@@ -17,13 +17,13 @@ FONT.update({' ': '000000', '/': '6010080403', '.': '6060', ',': 'a060',
              '-': '08080808', '→': '08082a1c08'})
 
 
-def pixel_label(match):
+def pixel_label(match, index, start, final):
     source = match.group()
     node = ElementTree.fromstring(source)
     size = int(node.get('font-size'))
     step = 8 if size == 64 else 2 if size >= 15 else 1.65
     cursor, pixels = 0, []
-    stops = [(0, 0)]
+    stops = [0]
     for letter in node.text.upper():
         for column in bytes.fromhex(FONT[letter]):
             for y in range(7):
@@ -31,7 +31,7 @@ def pixel_label(match):
                     pixels.append(f'M{cursor} {y}h1v1h-1Z')
             cursor += 1
         cursor += 1
-        stops.append((cursor, len(pixels)))
+        stops.append(cursor)
     anchor = node.get('text-anchor', 'start')
     x = float(node.get('x')) - (cursor - 1) * step * {'start': 0, 'middle': .5, 'end': 1}[anchor]
     y = float(node.get('y')) - 7 * step
@@ -39,22 +39,36 @@ def pixel_label(match):
     hidden = source.replace('<text ', '<text opacity="0" ')
     attrs = (f'shape-rendering="geometricPrecision" aria-hidden="true" fill="{node.get("fill")}" '
              f'transform="translate({x} {y}) scale({step})"')
-    if node.get('data-typing') != 'true':
-        return hidden + f'<path {attrs} d="{"".join(pixels)}"/>'
-
-    # Spaces and punctuation have different widths. Track each glyph boundary.
-    count = len(stops) - 1
-    frames = ''.join(f'{100*i/count:.5f}%{{transform:translateX({pos}px)}}'
-                     for i, (pos, _) in enumerate(stops))
-    letters = ''.join(
-        f'<path style="animation:reveal 70ms steps(1) {i*70}ms both" d="{"".join(pixels[a:b])}"/>'
-        for i, ((_, a), (_, b)) in enumerate(zip(stops, stops[1:])) if a != b)
-    return (hidden + f'<style>@keyframes typing{{{frames}}}'
-            '@keyframes reveal{from{opacity:0}to{opacity:1}}'
-            '@keyframes blink{50%{opacity:0}}</style>'
-            f'<g {attrs}>{letters}<rect width="1" height="7" '
-            f'style="animation:typing {count*70}ms steps(1) forwards,blink 1s steps(1) infinite"/></g>')
+    # Reveal one continuous path. The clip and caret share exact glyph boundaries.
+    duration = (len(stops) - 1) * 24
+    timing = (f'begin="{start}ms" dur="{duration}ms" calcMode="discrete" '
+              f'values="{";".join(map(str, stops[:-1]))}"')
+    visibility = ('<set attributeName="visibility" to="visible" '
+                  f'begin="{start}ms" dur="{"indefinite" if final else str(duration)+"ms"}"/>')
+    return (hidden + f'<g {attrs}>'
+            f'<clipPath id="line{index}"><rect width="{cursor}" height="7">'
+            f'<animate attributeName="width" {timing}/>'
+            f'<set attributeName="width" to="0" begin="0s" dur="{start}ms"/>'
+            '</rect></clipPath>'
+            f'<path clip-path="url(#line{index})" d="{"".join(pixels)}"/>'
+            f'<rect x="{cursor}" width="1" height="7" visibility="hidden">'
+            f'{visibility}<animate attributeName="x" {timing}/>'
+            '<animate attributeName="opacity" values="1;0" calcMode="discrete" '
+            'dur="1s" repeatCount="indefinite"/></rect></g>')
 
 
 def pixel_labels(svg):
-    return re.sub(r'<text [^>]+>[^<]*</text>', pixel_label, svg)
+    pattern = re.compile(r'<text [^>]+>[^<]*</text>')
+    # Sort by visual row, including the slightly offset activity counter.
+    def order(match):
+        node = ElementTree.fromstring(match.group())
+        y = float(node.get('y'))
+        return (507 if y == 504 else y, float(node.get('x')))
+
+    labels = sorted(pattern.finditer(svg), key=order)
+    replacements = {}
+    start = 80
+    for index, match in enumerate(labels):
+        replacements[match.start()] = pixel_label(match, index, start, index == len(labels)-1)
+        start += len(ElementTree.fromstring(match.group()).text) * 24
+    return pattern.sub(lambda match: replacements[match.start()], svg)
