@@ -81,6 +81,8 @@ def image_layer():
                     '<rect x="20" y="76" width="1160" height="397" fill="#03080f" opacity=".22"/>')
     return ""
 
+FLIGHT_SPEED = 0.70
+
 def flight_plan(cells, seed=None):
     empty = [cell for cell in cells if cell[4] == 0]
     random.Random(seed).shuffle(empty)
@@ -102,7 +104,7 @@ def flight_plan(cells, seed=None):
         elif nx > 1000:
             direction = 1
         distance = ((nx-x)**2 + (ny-y)**2)**0.5
-        tick += 2 + round(distance / 95)
+        tick += (2 + round(distance / 95)) / FLIGHT_SPEED
         yield tick, row, col, nx, ny, direction
         x, y = nx, ny
         tick += 5
@@ -114,8 +116,8 @@ def laser_run(cells, seed):
         return ""
     last, _, _, x, y, direction = route[-1]
     exit_x = 1220 if direction > 0 else -20
-    beats = last + 5 + max(1, round(abs(exit_x-x) / 95))
-    duration = beats * 120
+    beats = last + 5 + max(1, round(abs(exit_x-x) / 95)) / FLIGHT_SPEED
+    duration = round(beats * 120)
 
     def pct(beat):
         return f"{100 * beat / beats:.4f}%"
@@ -133,7 +135,7 @@ def laser_run(cells, seed):
         departure = beat + 5
         # Hold position until the beam fades.
         motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({origin:.3f}px,{height:.3f}px)}}")
-        fire = beat * 120
+        fire = round(beat * 120)
         impact = fire + 144
         rules.append(f"#day{col}_{row}{{animation:destroy 60ms {impact}ms forwards}}")
         shots.append(

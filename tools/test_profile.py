@@ -22,7 +22,9 @@ class ProfileTests(unittest.TestCase):
     def test_same_pace_for_empty_and_active_days(self):
         for count in (0, 1, 54):
             route = flight_plan([(0, 0, 974, 568, count), (0, 1, 24, 568, 55)])
-            self.assertEqual([stop[0] for stop in route], [24, 41])
+            first, second = [stop[0] for stop in route]
+            self.assertAlmostEqual(first - 12, 12 / 0.70)
+            self.assertAlmostEqual(second - first - 5, 12 / 0.70)
 
     def test_exact_thresholds(self):
         self.assertEqual([planet_level(x) for x in (0,1,3,4,7,8,12,13,20,21,100)], [0,1,1,2,2,3,3,4,4,5,5])
