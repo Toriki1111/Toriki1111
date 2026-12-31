@@ -122,7 +122,8 @@ def laser_run(cells, seed):
     def pct(beat):
         return f"{100 * beat / beats:.4f}%"
 
-    motion, turns, shots, rules = [], [], [], []
+    motion, turns, rules = [], [], []
+    aim, beams, bursts = [], [], []
     departure = 0
     for index, (beat, row, col, x, y, direction) in enumerate(route):
         # Fire toward the outer rows from inside the grid. Alternate on the middle row.
@@ -138,12 +139,20 @@ def laser_run(cells, seed):
         fire = round(beat * 120)
         impact = fire + 144
         rules.append(f"#day{col}_{row}{{animation:destroy 60ms {impact}ms forwards}}")
-        shots.append(
-            f'<g transform="translate({origin:.3f} {height:.3f}) scale({direction} 1) rotate({angle})">'
-            f'<use display="none" class="beam" href="#ray" style="animation-delay:{fire}ms"/></g>'
-            f'<g transform="translate({x} {y})">'
-            f'<use display="none" class="burst" href="#debris" style="animation-delay:{impact}ms"/></g>'
-        )
+        # Reuse one laser and one burst attached to the ship for the whole flight.
+        aim.append(f"{pct(beat)}{{transform:rotate({angle}deg)}}")
+        beams.extend((
+            f"{pct(beat)}{{transform:scaleX(0);opacity:0}}",
+            f"{pct(beat+.01)}{{opacity:1}}",
+            f"{pct(beat+1.2)},{pct(beat+3.69)}{{transform:scaleX(1);opacity:1}}",
+            f"{pct(beat+4.5)}{{transform:scaleX(1);opacity:0}}",
+        ))
+        bursts.extend((
+            f"{pct(beat+1.2)}{{transform:scale(.3);opacity:0}}",
+            f"{pct(beat+1.21)}{{opacity:1}}",
+            f"{pct(beat+2.63)}{{opacity:1}}",
+            f"{pct(beat+574/120)}{{transform:scale(1.65);opacity:0}}",
+        ))
     return "\n".join([
         '<defs><g id="ray">',
         '<path d="M0 0H96" stroke="#ff382c" stroke-width="10" opacity=".58"/>',
@@ -160,11 +169,14 @@ def laser_run(cells, seed):
         *rules,
         "@keyframes destroy{to{opacity:0}}",
         ".beam,.burst{display:inline;opacity:0}",
-        ".beam{animation:fire 540ms linear}",
-        "@keyframes fire{0%{transform:scaleX(0);opacity:1}26.67%,82%{transform:scaleX(1);opacity:1}100%{opacity:0}}",
-        ".burst{animation:explode 430ms ease-out}",
-        "@keyframes explode{0%{transform:scale(.3);opacity:1}40%{opacity:1}100%{transform:scale(1.65);opacity:0}}",
-        f".plume{{animation:burn 120ms steps(2) alternate {beats};transform-origin:-16px 5px}}",
+        f"#aim{{animation:aim {duration}ms steps(1,end) forwards}}",
+        "@keyframes aim{", *aim, "}",
+        f".beam{{animation:fire {duration}ms linear}}",
+        "@keyframes fire{", *beams, "}",
+        f".burst{{animation:explode {duration}ms ease-out}}",
+        "@keyframes explode{", *bursts, "}",
+        # Four pixel frames per 133.33 ms stroke, independent of flight speed.
+        f".plume{{animation:burn {4000/30:.6f}ms steps(4) alternate {duration*30/4000};transform-origin:-16px 5px}}",
         "@keyframes burn{to{transform:scaleX(.55)}}",
         f"#ship{{animation:face {duration}ms steps(1,end) forwards}}",
         "@keyframes face{", *turns, "}",
@@ -175,8 +187,11 @@ def laser_run(cells, seed):
         *motion,
         f"100%{{transform:translate({exit_x}px,{y}px);opacity:0}}",
         "}}",
-        "</style>", *shots,
-        '<g id="runner" display="none"><g id="ship"><use href="#rocket"/><path fill="#ffe189" d="M-6-2h7v4h-7z"/></g></g>',
+        "</style>",
+        '<g id="runner" display="none"><g id="ship">'
+        '<g id="aim"><use class="beam" href="#ray"/>'
+        '<g transform="translate(96 0)"><use class="burst" href="#debris"/></g></g>'
+        '<use href="#rocket"/><path fill="#ffe189" d="M-6-2h7v4h-7z"/></g></g>',
     ])
 
 
@@ -225,7 +240,7 @@ def main():
     args=parser.parse_args()
     days=None if args.pending else calendar_days(query_calendar(os.environ.get("GITHUB_TOKEN")))
     svg=render(days)
-    target=ASSETS/"widgets"/"planet-cruise.svg"
+    target=ASSETS/"widgets"/"planet-flight.svg"
     with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=target.parent,delete=False) as output:
         output.write(svg)
         path=Path(output.name)
