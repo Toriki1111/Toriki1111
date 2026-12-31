@@ -1,5 +1,7 @@
 # Toriki orbital profile
 
+
+See [UI principles](UI_PRINCIPLES.md) for layout, motion, calendar rules and release checks.
 This is the Lone Trail-inspired personal profile layout, with a nearly black space background and a blue-hot planetary calendar. It does not contain any Arknights artwork. 
 
 ## Installation
