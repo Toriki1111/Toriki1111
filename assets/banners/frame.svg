@@ -35,6 +35,7 @@
 <style>
 @media (prefers-reduced-motion:no-preference){
   #distant,#satellite,#horizon,#foreground{animation:pan 16s ease-in-out infinite alternate}
+  #nebula{--dx:1040px;--dy:-50px;animation:pan 28s ease-in-out infinite alternate}
   #satellite{--dx:-60px;--dy:14px}
   #horizon{--dx:-97px;--dy:-22px}
   #foreground{--dx:-156px;--dy:28px}
@@ -50,6 +51,26 @@
 }
 </style>
 <g clip-path="url(#heroClip)">
+<defs>
+  <radialGradient id="mist">
+    <stop stop-color="black"/>
+    <stop offset=".4" stop-color="black" stop-opacity=".92"/>
+    <stop offset="1" stop-color="black" stop-opacity="0"/>
+  </radialGradient>
+  <mask id="cloudCover" maskUnits="userSpaceOnUse" x="20" y="83" width="1160" height="390" mask-type="luminance">
+    <rect x="20" y="83" width="1160" height="390" fill="white"/>
+    <!-- Group opacity caps attenuation at 30% even where wisps overlap. -->
+    <g id="nebula" opacity=".30" fill="url(#mist)">
+      <g transform="rotate(-24 0 290)">
+        <ellipse cx="0" cy="290" rx="288" ry="84"/>
+        <ellipse cx="84" cy="247" rx="136" ry="92"/>
+        <ellipse cx="-107" cy="330" rx="162" ry="76"/>
+        <ellipse cx="127" cy="348" rx="214" ry="37"/>
+      </g>
+    </g>
+  </mask>
+</defs>
+<g mask="url(#cloudCover)">
 <g id="distant">
 <path fill="#f5eddc" class="dust" opacity=".65" style="--cycle:3.7s;--offset:-0.00s" d="M805 261h1v1h-1ZM497 176h1v1h-1ZM814 386h1v1h-1ZM605 374h1v1h-1ZM591 287h1v1h-1ZM1205 95h1v1h-1ZM535 429h1v1h-1ZM62 315h1v1h-1ZM342 167h1v1h-1ZM678 176h1v1h-1ZM552 426h1v1h-1ZM1296 389h1v1h-1ZM146 152h1v1h-1ZM1228 107h1v1h-1ZM910 235h1v1h-1ZM467 128h1v1h-1ZM762 465h1v1h-1ZM998 155h1v1h-1ZM1162 434h1v1h-1ZM62 154h1v1h-1ZM227 164h1v1h-1ZM389 118h1v1h-1ZM570 253h1v1h-1ZM486 408h1v1h-1ZM78 402h1v1h-1ZM1208 184h1v1h-1ZM915 120h1v1h-1ZM642 295h1v1h-1ZM323 145h1v1h-1ZM216 299h1v1h-1ZM69 430h1v1h-1ZM1035 293h1v1h-1ZM496 102h1v1h-1ZM200 160h1v1h-1ZM184 325h1v1h-1ZM847 308h1v1h-1ZM1115 472h1v1h-1ZM597 367h1v1h-1ZM82 98h1v1h-1ZM974 255h1v1h-1ZM386 162h1v1h-1ZM159 457h1v1h-1ZM106 459h1v1h-1ZM248 429h1v1h-1ZM286 302h1v1h-1ZM199 402h1v1h-1ZM1108 305h1v1h-1ZM1256 141h1v1h-1ZM520 203h1v1h-1ZM920 276h1v1h-1ZM966 439h1v1h-1ZM865 321h1v1h-1ZM194 433h1v1h-1ZM590 368h1v1h-1ZM458 442h1v1h-1ZM534 232h1v1h-1ZM797 451h1v1h-1ZM692 409h1v1h-1ZM802 241h1v1h-1ZM928 465h1v1h-1ZM190 200h1v1h-1ZM1155 175h1v1h-1ZM462 106h1v1h-1ZM486 183h1v1h-1ZM985 432h1v1h-1ZM518 123h1v1h-1ZM510 371h1v1h-1ZM1186 409h1v1h-1ZM342 343h1v1h-1ZM698 153h1v1h-1ZM492 287h1v1h-1ZM267 319h1v1h-1ZM1251 469h1v1h-1ZM420 373h1v1h-1ZM1044 292h1v1h-1ZM755 229h1v1h-1ZM749 106h1v1h-1ZM390 392h1v1h-1ZM340 417h1v1h-1ZM338 353h1v1h-1ZM1086 423h1v1h-1ZM387 301h1v1h-1ZM171 112h1v1h-1ZM1069 432h1v1h-1ZM1244 446h1v1h-1ZM745 200h1v1h-1ZM842 248h1v1h-1ZM606 168h1v1h-1ZM555 285h1v1h-1ZM1278 209h1v1h-1ZM276 452h1v1h-1ZM597 409h1v1h-1ZM1227 304h1v1h-1ZM646 297h1v1h-1ZM1031 445h1v1h-1Z"/>
 <path fill="#ba8530" class="dust" opacity=".65" style="--cycle:3.9s;--offset:-1.37s" d="M514 140h1v1h-1ZM1049 331h1v1h-1ZM1241 316h1v1h-1ZM502 338h1v1h-1ZM398 333h1v1h-1ZM621 127h1v1h-1ZM530 344h1v1h-1ZM990 382h1v1h-1ZM793 118h1v1h-1ZM1275 457h1v1h-1ZM1120 104h1v1h-1ZM1316 191h1v1h-1ZM869 346h1v1h-1ZM685 278h1v1h-1ZM1212 179h1v1h-1ZM900 99h1v1h-1ZM479 175h1v1h-1ZM1285 354h1v1h-1ZM845 167h1v1h-1ZM79 426h1v1h-1ZM1233 362h1v1h-1ZM793 104h1v1h-1ZM503 229h1v1h-1ZM1298 103h1v1h-1ZM1165 360h1v1h-1ZM529 288h1v1h-1ZM406 113h1v1h-1ZM1104 258h1v1h-1ZM1226 352h1v1h-1ZM402 341h1v1h-1ZM155 381h1v1h-1ZM1126 460h1v1h-1ZM107 188h1v1h-1ZM781 183h1v1h-1ZM591 339h1v1h-1ZM203 428h1v1h-1ZM923 99h1v1h-1ZM660 145h1v1h-1ZM648 290h1v1h-1ZM161 369h1v1h-1ZM677 433h1v1h-1ZM923 458h1v1h-1ZM787 353h1v1h-1ZM391 134h1v1h-1ZM172 280h1v1h-1ZM821 270h1v1h-1ZM353 325h1v1h-1ZM379 226h1v1h-1ZM350 136h1v1h-1ZM158 98h1v1h-1ZM670 248h1v1h-1ZM666 256h1v1h-1ZM57 190h1v1h-1ZM132 307h1v1h-1ZM267 99h1v1h-1ZM330 459h1v1h-1ZM589 360h1v1h-1ZM585 268h1v1h-1ZM369 332h1v1h-1ZM1110 297h1v1h-1ZM1015 428h1v1h-1ZM542 433h1v1h-1ZM1288 363h1v1h-1ZM582 384h1v1h-1ZM355 216h1v1h-1ZM77 232h1v1h-1ZM1095 118h1v1h-1ZM420 431h1v1h-1ZM683 235h1v1h-1ZM605 219h1v1h-1ZM623 229h1v1h-1ZM610 138h1v1h-1ZM162 226h1v1h-1ZM1197 247h1v1h-1ZM344 298h1v1h-1ZM1140 371h1v1h-1ZM50 282h1v1h-1ZM503 282h1v1h-1ZM874 398h1v1h-1ZM946 305h1v1h-1ZM477 110h1v1h-1ZM440 122h1v1h-1ZM631 403h1v1h-1ZM781 101h1v1h-1ZM379 344h1v1h-1ZM887 444h1v1h-1ZM205 352h1v1h-1ZM1184 378h1v1h-1ZM992 409h1v1h-1ZM122 464h1v1h-1ZM270 415h1v1h-1ZM853 325h1v1h-1ZM193 372h1v1h-1ZM212 447h1v1h-1ZM58 135h1v1h-1Z"/>
@@ -95,7 +116,7 @@
 <g transform="translate(608 366)"><path class="spark" style="--cycle:4.3s;--offset:-0.6s" fill="#f5eddc" opacity=".84" stroke="transparent" d="M-2-6h4v4h4v4h-4v4h-4v-4h-4v-4h4Z"/></g>
 <g transform="translate(746 128)"><path class="spark" style="--cycle:3.9s;--offset:-3.2s" fill="#f5eddc" opacity=".84" stroke="transparent" d="M-2-6h4v4h4v4h-4v4h-4v-4h-4v-4h4Z"/></g>
 <g transform="translate(487 397)"><path class="spark" style="--cycle:4.8s;--offset:-1.3s" fill="#f5eddc" opacity=".84" stroke="transparent" d="M-2-6h4v4h4v4h-4v4h-4v-4h-4v-4h4Z"/></g>
-</g></g>
+</g></g></g>
 <!-- BACKGROUND -->
 <text x="62" y="120" fill="#f5eddc" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.4">STANDING BY ...</text>
 <path fill="#b2653b" d="M44 110h9v9h-9z"/>

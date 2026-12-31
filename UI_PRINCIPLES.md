@@ -39,7 +39,7 @@ Keep the total and legend visible throughout the flight. An impact hides a plane
 | Pause at each target | 600 ms, including zero days |
 | Laser | 540 ms, with impact at 144 ms |
 | Rocket exhaust | 30 animation steps per second |
-| Background | Four layers drift at different rates over a 16-second traverse |
+| Background | Four parallax layers traverse in 16 seconds. A soft cloud mask passes over the scene in 28 seconds, reducing opacity by up to 30% and leaving text untouched. |
 
 Keep travel speed, shot timing and visual smoothness independent. A longer route should take longer. Preserve these settings when changing target order or optimizing rendering. Actual frame rate depends on the browser and device.
 
@@ -47,7 +47,7 @@ Use self-contained SVG and CSS that work inside a GitHub README image. Under red
 
 ## Verify changes where visitors see them
 
-- Edit the [banner](assets/banners/frame.svg) for scenery and profile text, or the [renderer](tools/render_profile.py) for calendar layout and motion. The [published SVG](assets/widgets/starfield-calendar.svg) is generated. Manual edits to it alone disappear on refresh.
+- Edit the [banner](assets/banners/frame.svg) for scenery and profile text, or the [renderer](tools/render_profile.py) for calendar layout and motion. The [published SVG](assets/widgets/nebula-calendar.svg) is generated. Manual edits to it alone disappear on refresh.
 - Run `python3 -m unittest discover -s tools -v` and `git diff --check`. Add regression tests for changes to calendar boundaries, ordering or timing.
 - For visual edits, inspect the SVG as an embedded image. Check the first shot, the transition from zero to positive days, the final frame and reduced motion. Confirm that all dates appear exactly once in the firing order.
 - After publishing a visual change, follow the image URL in the [public profile](https://github.com/Toriki1111) and compare the served SVG with the intended revision. GitHub can cache the profile HTML and image separately. If the asset path changes, update the README image, replay link, renderer, [refresh workflow](.github/workflows/orbital-profile.yml) and this guide together.
