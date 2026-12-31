@@ -9,37 +9,16 @@
 <radialGradient id="p5" cx="30%" cy="24%" r="80%"><stop stop-color="#ffffff"/><stop offset="1" stop-color="#2174ff"/></radialGradient>
 </defs>
 <defs>
-  <g id="pup" stroke="#102039" stroke-width="1.2" stroke-linejoin="round">
-    <path fill="#ffae48" d="M-32 1Q-43 4-41-9Q-36-3-31-6Z"/>
-    <path fill="#fff4da" d="M-41-9L-36-5L-40-3Q-42-5-41-9"/>
-    <rect x="-34" y="-11" width="16" height="10" rx="3" fill="#4985bb"/>
-    <path fill="#deefff" d="M-30 2L-39 6Q-42 12-35 11L-26 8M-21 5L-13 11Q-7 12-9 7L-15 2"/>
-    <rect x="-35" y="-6" width="23" height="15" rx="7" fill="#f5fafb"/>
-    <path stroke="#5689a8" stroke-width="2" d="M-28-5V8"/>
-    <circle cx="-22" cy="2" r="2" fill="#ffa339"/>
-    <circle cx="-12" cy="-3" r="14" fill="#275587" stroke="#defaff" stroke-width="1.6"/>
-    <path fill="#f9a53e" d="M-21 1L-22-12L-15-9L-9-10L-5-14L-4-5L0-2Q0 7-11 7Q-20 7-21 1"/>
-    <path fill="#fff3d7" stroke="none" d="M-20 0Q-13 4-8-2L0-2Q0 7-11 6Q-18 6-20 0"/>
-    <circle cx="-9" cy="-5" r="1.3"/>
-    <path d="M-3-3H0L-1-1Z"/>
-    <path class="jaw" fill="#fc7183" d="M-8 1Q-5 3 0 0Q-4 9-8 1Z"/>
-    <circle cx="-23" cy="-2" r="4" fill="#b4d9f4"/>
-    <path d="M-19-13Q-15-16-10-15" fill="none" stroke="white" stroke-linecap="round"/>
-  </g>
-  <g id="rocket">
-    <g class="plume">
-      <path fill="#268fff" d="M-42 4Q-54 2-69 8Q-53 14-42 12Z"/>
-      <path fill="#b5faff" d="M-42 6L-60 8L-42 10Z"/>
-    </g>
-    <use href="#pup"/>
-    <g stroke="#102039" stroke-width="1" stroke-linejoin="round">
-      <path fill="#ff9237" d="M-26 8L-44-3L-41 8L-44 19Z"/>
-      <path fill="#7496be" d="M-44 4H-36V12H-44Z"/>
-      <path fill="#e2effa" d="M-39 4Q-17-2-3 8Q-17 18-39 12Z"/>
-      <path fill="#ff9237" d="M-14 3Q-7 4-3 8Q-7 12-14 13Z"/>
-      <circle cx="-23" cy="8" r="3.6" fill="url(#p3)"/>
-      <path stroke="#429ed2" stroke-width="2" d="M-34 6V10M-31 6V10"/>
-    </g>
+  <g id="rocket" shape-rendering="crispEdges" transform="scale(2)">
+    <g class="plume"><path fill="#219fff" d="M-19 4h3v3h-3v-1h-3v-1h3z"/><path fill="#adffff" d="M-19 5h3v1h-3z"/></g>
+    <path fill="#a5f6ff" d="M-10 -8h7v1H-10zM-12 -7h2v1H-12zM-3 -7h1v1H-3zM-13 -6h1v1H-13zM-3 -6h1v1H-3zM-13 -5h1v1H-13zM-2 -5h1v1H-2zM-14 -4h1v1H-14zM-2 -4h1v1H-2zM-14 -3h1v1H-14zM-14 -2h1v1H-14zM-13 -1h1v1H-13zM-13 0h1v1H-13zM-12 1h1v1H-12zM-11 2h4v1H-11zM-9 5h2v1H-9zM-9 6h2v1H-9z"/>
+    <path fill="#fff5db" d="M-10 -7h2v1H-10zM-9 -1h7v1H-9zM-11 0h9v1H-11zM-10 1h4v1H-10zM-7 2h5v1H-7zM-12 4h8v1H-12zM-14 5h4v1H-14zM-6 5h3v1H-6zM-14 6h4v1H-14zM-6 6h3v1H-6z"/>
+    <path fill="#4277ac" d="M-8 -7h5v1H-8zM-12 -6h2v1H-12zM-8 -6h3v1H-8zM-12 -5h1v1H-12zM-7 -5h2v1H-7zM-13 -4h2v1H-13zM-13 -3h2v1H-13zM-13 -2h2v1H-13zM-12 -1h1v1H-12zM-12 0h1v1H-12zM-11 1h1v1H-11zM-16 5h2v1H-16zM-10 5h1v1H-10zM-7 5h1v1H-7zM-16 6h2v1H-16zM-10 6h1v1H-10zM-7 6h1v1H-7zM-12 7h8v1H-12z"/>
+    <path fill="#ffb245" d="M-10 -6h2v1H-10zM-5 -6h2v1H-5zM-11 -5h4v1H-11zM-5 -5h3v1H-5zM-11 -4h1v1H-11zM-9 -4h7v1H-9zM-11 -3h6v1H-11zM-2 -3h1v1H-2zM-11 -2h6v1H-11zM-2 -2h1v1H-2zM-11 -1h2v1H-11zM-14 3h1v1H-14zM-14 4h2v1H-14zM-3 5h1v1H-3zM-3 6h1v1H-3zM-14 7h2v1H-14zM-14 8h8v1H-14z"/>
+    <path fill="#f45839" d="M-10 -4h1v1H-10zM-16 2h2v1H-16zM-16 3h2v1H-16zM-13 3h9v1H-13zM-15 4h1v1H-15zM-4 4h2v1H-4zM-2 5h2v1H-2zM-2 6h2v1H-2zM-15 7h1v1H-15zM-4 7h2v1H-4zM-16 8h2v1H-16zM-16 9h2v1H-16z"/>
+    <path fill="#071123" d="M-5 -3h1v1H-5zM-5 -2h1v1H-5zM-2 -1h2v1H-2zM-2 0h1v1H-2zM-6 1h3v1H-6z"/>
+    <path fill="#071123" d="M-4 -3h2v1H-4zM-4 -2h2v1H-4z"/>
+    <path class="jaw" fill="#ff797e" d="M-6 1h3v1h-3z"/>
   </g>
 </defs>
 
@@ -67,23 +46,26 @@
 <line x1="462.5" y1="94.00069060905233" x2="458.5" y2="100.92889383932786" stroke="#89949d" stroke-width="1.6" />
 <line x1="538.9993093909476" y1="170.4999999999999" x2="532.0711061606721" y2="174.49999999999991" stroke="#89949d" stroke-width="1.6" />
 <line x1="48" y1="100" x2="160" y2="100" stroke="#e7ac48" stroke-width="2" />
+<text x="48" y="123" fill="#aeb9c3" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="2" >FIELD IMAGE / 01</text>
+<text x="48" y="144" fill="#e7ac48" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6" >FIELD IMAGERY</text>
+<line x1="348" y1="275" x2="368" y2="275" stroke="#7d8996" stroke-width="1" />
+<line x1="358" y1="265" x2="358" y2="285" stroke="#7d8996" stroke-width="1" />
+<text x="358" y="302" fill="#aeb7c0" font-family="Arial, Helvetica, sans-serif" font-size="14" font-weight="400" letter-spacing="1" text-anchor="middle">IMAGE SLOT / 01</text>
 <text x="48" y="449" fill="#9ea9b0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="1" >01 / OBSERVATION FIELD</text>
 <rect x="662" y="96" width="494" height="357" fill="#11171d" stroke="#6c787f" stroke-width="1" opacity=".97"/>
 <rect x="662" y="96" width="494" height="36" fill="#c8c8bc" stroke="none" stroke-width="1" />
 <rect x="662" y="96" width="7" height="36" fill="#e7ac48" stroke="none" stroke-width="1" />
 <text x="682" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="1.3" >OPERATOR // PROFILE</text>
 <text x="1138" y="120" fill="#273239" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="400" letter-spacing="1" text-anchor="end">FILE 001</text>
-<use href="#rocket" transform="translate(462 260) rotate(-14) scale(5.4)"/>
-<circle cx="504" cy="245" r="21" fill="url(#p4)"/>
-<ellipse cx="504" cy="245" rx="34" ry="7" transform="rotate(-22 504 245)" fill="none" stroke="#beeaff" stroke-width="2"/>
-<text x="909" y="278" text-anchor="middle" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" letter-spacing="5">TORIKI</text>
-<path d="M720 306H1098" stroke="#526474"/>
-<text x="909" y="352" text-anchor="middle" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="21">Python / C++ / TypeScript</text>
+<text x="909" y="250" text-anchor="middle" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="84" font-weight="700" letter-spacing="5">TORIKI</text>
+<text x="909" y="293" text-anchor="middle" fill="#c1d0db" font-family="Arial, Helvetica, sans-serif" font-size="18">Welcome to my little corner of GitHub.</text>
+<path d="M720 322H1098" stroke="#526474"/>
+<text x="909" y="370" text-anchor="middle" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="21">Python / C++ / TypeScript</text>
 
 <rect x="20" y="473" width="1160" height="263" fill="#080e16"/>
 <line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>
 <text x="44" y="507" fill="#e8e6db" font-family="Arial, Helvetica, sans-serif" font-size="20" font-weight="700" text-anchor="start" letter-spacing="1">02  /  ORBITAL ACTIVITY</text>
-<text x="44" y="526" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">GITHUB CONTRIBUTIONS  ·  ONE PLANET PER DAY</text>
+<text x="44" y="526" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">ONE PLANET PER DAY  ·  BRIGHTER BLUE MEANS MORE CONTRIBUTIONS</text>
 <rect x="895" y="486" width="259" height="27" fill="none" stroke="#475460"/>
 <text x="1024" y="504" fill="#e8b96b" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="middle" letter-spacing="0">349 CONTRIBUTIONS</text>
 <text x="50" y="571" fill="#aebbc5" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="400" text-anchor="start" letter-spacing="0">S</text>
@@ -568,9 +550,9 @@
 @keyframes eat43{0%,86.7121%{opacity:1}86.8677%,96.1089%{opacity:0}100%{opacity:1}}
 @keyframes eat44{0%,89.4358%{opacity:1}89.5914%,96.1089%{opacity:0}100%{opacity:1}}
 @keyframes eat45{0%,90.9922%{opacity:1}91.1479%,96.1089%{opacity:0}100%{opacity:1}}
-.jaw{animation:chew 120ms linear infinite;transform-origin:-8px 1px}
+.jaw{animation:chew 120ms linear infinite;transform-origin:-6px 1px}
 @keyframes chew{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1.45)}}
-.plume{animation:burn 90ms alternate infinite;transform-origin:-42px 8px}
+.plume{animation:burn 120ms steps(2) alternate infinite;transform-origin:-16px 5px}
 @keyframes burn{to{transform:scaleX(.55)}}
 #ship{animation:face 30840ms steps(1,end) infinite}
 @keyframes face{

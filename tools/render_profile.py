@@ -124,9 +124,9 @@ def snack_run(cells):
         "@media (prefers-reduced-motion:no-preference){",
         f".planet,#runner{{animation:{duration}ms linear infinite}}",
         *rules, *fades,
-        ".jaw{animation:chew 120ms linear infinite;transform-origin:-8px 1px}",
+        ".jaw{animation:chew 120ms linear infinite;transform-origin:-6px 1px}",
         "@keyframes chew{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1.45)}}",
-        ".plume{animation:burn 90ms alternate infinite;transform-origin:-42px 8px}",
+        ".plume{animation:burn 120ms steps(2) alternate infinite;transform-origin:-16px 5px}",
         "@keyframes burn{to{transform:scaleX(.55)}}",
         f"#ship{{animation:face {duration}ms steps(1,end) infinite}}",
         "@keyframes face{", *turns, "}",
@@ -151,7 +151,7 @@ def render(days):
     s=[frame,'<rect x="20" y="473" width="1160" height="263" fill="#080e16"/>',
        '<line x1="20" y1="473" x2="1180" y2="473" stroke="#e7ac48" stroke-width="2"/>',
        t(44,507,"02  /  ORBITAL ACTIVITY",20,"#e8e6db",700,space=1),
-       t(44,526,"GITHUB CONTRIBUTIONS  ·  ONE PLANET PER DAY",10),
+       t(44,526,"ONE PLANET PER DAY  ·  BRIGHTER BLUE MEANS MORE CONTRIBUTIONS",10),
        '<rect x="895" y="486" width="259" height="27" fill="none" stroke="#475460"/>']
     if days is None:
         s += [t(1024,504,"AWAITING GITHUB DATA",11,"#e8b96b",700,"middle"),
