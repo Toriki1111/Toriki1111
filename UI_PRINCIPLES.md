@@ -47,7 +47,7 @@ Use self-contained SVG and CSS that work inside a GitHub README image. Under red
 
 ## Verify changes where visitors see them
 
-- Edit the [banner](assets/banners/frame.svg) for scenery and profile text, or the [renderer](tools/render_profile.py) for calendar layout and motion. The [published SVG](assets/widgets/typed-archive.svg) is generated. Manual edits to it alone disappear on refresh.
+- Edit the [banner](assets/banners/frame.svg) for scenery and profile text, or the [renderer](tools/render_profile.py) for calendar layout and motion. The [published SVG](assets/widgets/coffee-archive.svg) is generated. Manual edits to it alone disappear on refresh.
 - Run `python3 -m unittest discover -s tools -v` and `git diff --check`. Add regression tests for changes to calendar boundaries, ordering or timing.
 - For visual edits, inspect the SVG as an embedded image. Check the first shot, the transition from zero to positive days, the final frame and reduced motion. Confirm that all dates appear exactly once in the firing order.
 - After publishing a visual change, follow the image URL in the [public profile](https://github.com/Toriki1111) and compare the served SVG with the intended revision. GitHub can cache the profile HTML and image separately. If the asset path changes, update the README image, replay link, renderer, [refresh workflow](.github/workflows/orbital-profile.yml) and this guide together.

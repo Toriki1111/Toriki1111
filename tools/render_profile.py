@@ -237,7 +237,7 @@ def render(days):
     for ix,(n,label) in enumerate(zip([0,1,4,8,13,21],["0","1–3","4–7","8–12","13–20","21+"])):
         x=228+ix*140
         s.extend((planet(x,716,n,1.1),t(x+13,720,label,10)))
-    s.extend((t(1156,720,"COOL → BLUE-HOT",11,"#8bbcf7",700,"end",1),"</svg>"))
+    s.extend((t(1156,720,"I dont like coffee",11,"#8bbcf7",700,"end",1),"</svg>"))
     return pixel_labels("\n".join(s)+"\n")
 
 def main():
@@ -246,7 +246,7 @@ def main():
     args=parser.parse_args()
     days=None if args.pending else calendar_days(query_calendar(os.environ.get("GITHUB_TOKEN")))
     svg=render(days)
-    target=ASSETS/"widgets"/"typed-archive.svg"
+    target=ASSETS/"widgets"/"coffee-archive.svg"
     with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=target.parent,delete=False) as output:
         output.write(svg)
         path=Path(output.name)
