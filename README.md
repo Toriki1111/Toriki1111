@@ -1,7 +1,7 @@
 <div align="center">
-  <img src="assets/widgets/pixel-haze.svg" width="100%" alt="Toriki — Python, C++, TypeScript. Orbital contribution calendar with a pixel dog riding a rocket." />
+  <img src="assets/widgets/orbital-rings.svg" width="100%" alt="Toriki — Python, C++, TypeScript. Orbital contribution calendar with a pixel dog riding a rocket." />
 </div>
 
 My pixel pup blasts quiet days in random order, then takes on active days from fewest to most contributions.
 
-[Replay laser flight](https://raw.githubusercontent.com/Toriki1111/Toriki1111/main/assets/widgets/pixel-haze.svg) · [View GitHub activity](https://github.com/Toriki1111?tab=overview)
+[Replay laser flight](https://raw.githubusercontent.com/Toriki1111/Toriki1111/main/assets/widgets/orbital-rings.svg) · [View GitHub activity](https://github.com/Toriki1111?tab=overview)

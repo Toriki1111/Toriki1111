@@ -7,7 +7,7 @@ The first frame should tell visitors who Toriki is and how to read the calendar.
 - Follow the [personal page](https://toriki-preview.vercel.app/) for visual direction. Use a charcoal sky, small square stars, pixel planets and thin elliptical orbits. Reserve moss green `#5c7f71`, brick red `#802823` and ochre `#ba8530` for accents.
 - Keep the orbital scene on the left and the left-aligned profile panel on the right. Use the small rocket dog only in the calendar. Leave the banner clear of oversized mascots.
 - Keep the introduction short. Show **TORIKI**, a one-line greeting, **STACK** with Python, C++ and TypeScript, and **ID** with @Toriki1111. Omit specialty and job-title claims.
-- Use the built-in 5×7 pixel alphabet for visible SVG labels. Keep the source text accessible. Draw clouds, orbits, sprites and calendar markers with stepped edges and flat colors. Avoid gradients and blur. Keep the header, profile text and month labels stationary. Check the image at GitHub profile width and on a narrow screen.
+- Use the built-in 5×7 pixel alphabet for visible SVG labels. Keep the source text accessible. Draw clouds, sprites and calendar markers with stepped edges and flat colors. Avoid gradients and blur. Keep the header, profile text and month labels stationary. Check the image at GitHub profile width and on a narrow screen.
 
 ## Make every planet traceable to a day
 
@@ -47,7 +47,7 @@ Use self-contained SVG and CSS that work inside a GitHub README image. Under red
 
 ## Verify changes where visitors see them
 
-- Edit the [banner](assets/banners/frame.svg) for scenery and profile text, or the [renderer](tools/render_profile.py) for calendar layout and motion. The [published SVG](assets/widgets/pixel-haze.svg) is generated. Manual edits to it alone disappear on refresh.
+- Edit the [banner](assets/banners/frame.svg) for scenery and profile text, or the [renderer](tools/render_profile.py) for calendar layout and motion. The [published SVG](assets/widgets/orbital-rings.svg) is generated. Manual edits to it alone disappear on refresh.
 - Run `python3 -m unittest discover -s tools -v` and `git diff --check`. Add regression tests for changes to calendar boundaries, ordering or timing.
 - For visual edits, inspect the SVG as an embedded image. Check the first shot, the transition from zero to positive days, the final frame and reduced motion. Confirm that all dates appear exactly once in the firing order.
 - After publishing a visual change, follow the image URL in the [public profile](https://github.com/Toriki1111) and compare the served SVG with the intended revision. GitHub can cache the profile HTML and image separately. If the asset path changes, update the README image, replay link, renderer, [refresh workflow](.github/workflows/orbital-profile.yml) and this guide together.
