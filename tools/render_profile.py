@@ -98,7 +98,7 @@ def flight_plan(cells):
         tick += 2 + round(distance / 95)
         yield tick, row, col, nx, ny, direction
         x, y = nx, ny
-        tick += 3
+        tick += 5
 
 
 def laser_run(cells):
@@ -117,12 +117,12 @@ def laser_run(cells):
     departure = 0
     for beat, row, col, x, y, direction in route:
         turns.append(f"{pct(departure)}{{transform:scaleX({direction})}}")
-        departure = beat + (5 if beat == last else 3)
+        departure = beat + 5
         # Hold position until the beam has landed and the debris has faded.
         origin = x - 96 * direction
         motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({origin}px,{y}px)}}")
         fire = beat * 120
-        impact = fire + 90
+        impact = fire + 144
         rules.append(f"#day{col}_{row}{{animation:destroy 60ms {impact}ms forwards}}")
         shots.append(
             f'<g transform="translate({origin} {y}) scale({direction} 1)">'
@@ -132,8 +132,8 @@ def laser_run(cells):
         )
     return "\n".join([
         '<defs><g id="ray">',
-        '<path d="M0 0H96" stroke="#ff382c" stroke-width="8" opacity=".45"/>',
-        '<path d="M0 0H96" stroke="#ff733b" stroke-width="4"/>',
+        '<path d="M0 0H96" stroke="#ff382c" stroke-width="10" opacity=".58"/>',
+        '<path d="M0 0H96" stroke="#ff733b" stroke-width="6"/>',
         '<path d="M0 0H96" stroke="#fff9c5" stroke-width="2"/>',
         '</g><g id="debris" shape-rendering="crispEdges">',
         '<path fill="#ff803f" d="M-12-2h4v4h-4zM8-2h4v4h-4zM-2-12h4v4h-4zM-2 8h4v4h-4z"/>',
@@ -146,9 +146,9 @@ def laser_run(cells):
         *rules,
         "@keyframes destroy{to{opacity:0}}",
         ".beam,.burst{display:inline;opacity:0}",
-        ".beam{animation:fire 220ms linear}",
-        "@keyframes fire{0%{transform:scaleX(0);opacity:1}40%,65%{transform:scaleX(1);opacity:1}100%{opacity:0}}",
-        ".burst{animation:explode 260ms ease-out}",
+        ".beam{animation:fire 540ms linear}",
+        "@keyframes fire{0%{transform:scaleX(0);opacity:1}26.67%,82%{transform:scaleX(1);opacity:1}100%{opacity:0}}",
+        ".burst{animation:explode 430ms ease-out}",
         "@keyframes explode{0%{transform:scale(.3);opacity:1}40%{opacity:1}100%{transform:scale(1.65);opacity:0}}",
         f".plume{{animation:burn 120ms steps(2) alternate {beats};transform-origin:-16px 5px}}",
         "@keyframes burn{to{transform:scaleX(.55)}}",
@@ -212,7 +212,7 @@ def main():
     args=parser.parse_args()
     days=None if args.pending else calendar_days(query_calendar(os.environ.get("GITHUB_TOKEN")))
     svg=render(days)
-    target=ASSETS/"widgets"/"pixel-flight.svg"
+    target=ASSETS/"widgets"/"laser-flight.svg"
     with tempfile.NamedTemporaryFile("w",encoding="utf-8",dir=target.parent,delete=False) as output:
         output.write(svg)
         path=Path(output.name)
