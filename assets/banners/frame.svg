@@ -108,8 +108,8 @@
     <stop offset="1" stop-color="#a77966" stop-opacity="0"/>
   </radialGradient>
 </defs>
-<!-- Composite the wisps together so even their overlaps cover at most 30%. -->
-<g id="nebula" opacity=".30" fill="url(#mist)">
+<!-- Composite the wisps together so even their overlaps cover at most 10%. -->
+<g id="nebula" opacity=".10" fill="url(#mist)">
   <g transform="rotate(-24 0 290)">
     <ellipse cx="0" cy="290" rx="288" ry="77"/>
     <ellipse cx="84" cy="247" rx="136" ry="81"/>
