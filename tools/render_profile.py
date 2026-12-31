@@ -89,14 +89,19 @@ def flight_plan(cells):
         row, col, nx, ny, count = target
         if nx != x:
             direction = 1 if nx > x else -1
+        # Keep the rocket inside the calendar at both edges.
+        if nx < 200:
+            direction = -1
+        elif nx > 1000:
+            direction = 1
         distance = ((nx-x)**2 + (ny-y)**2)**0.5
         tick += 2 + round(distance / 95)
         yield tick, row, col, nx, ny, direction
         x, y = nx, ny
-        tick += 1
+        tick += 3
 
 
-def snack_run(cells):
+def laser_run(cells):
     route = list(flight_plan(cells))
     if not route:
         return ""
@@ -108,23 +113,43 @@ def snack_run(cells):
     def pct(beat):
         return f"{100 * beat / beats:.4f}%"
 
-    motion, turns, fades, rules = [], [], [], []
+    motion, turns, shots, rules = [], [], [], []
     departure = 0
-    for index, (beat, row, col, x, y, direction) in enumerate(route):
+    for beat, row, col, x, y, direction in route:
         turns.append(f"{pct(departure)}{{transform:scaleX({direction})}}")
-        departure = beat + (5 if beat == last else 1)
-        motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({x}px,{y}px)}}")
-        fades.append(f"@keyframes eat{index}{{0%,{pct(beat-.15)}{{opacity:1}}"
-                     f"{pct(beat+.25)},100%{{opacity:0}}}}")
-        rules.append(f"#day{col}_{row}{{animation-name:eat{index}}}")
+        departure = beat + (5 if beat == last else 3)
+        # Hold position until the beam has landed and the debris has faded.
+        origin = x - 96 * direction
+        motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({origin}px,{y}px)}}")
+        fire = beat * 120
+        impact = fire + 90
+        rules.append(f"#day{col}_{row}{{animation:destroy 60ms {impact}ms forwards}}")
+        shots.append(
+            f'<g transform="translate({origin} {y}) scale({direction} 1)">'
+            f'<use display="none" class="beam" href="#ray" style="animation-delay:{fire}ms"/></g>'
+            f'<g transform="translate({x} {y})">'
+            f'<use display="none" class="burst" href="#debris" style="animation-delay:{impact}ms"/></g>'
+        )
     return "\n".join([
+        '<defs><g id="ray">',
+        '<path d="M0 0H96" stroke="#ff382c" stroke-width="8" opacity=".45"/>',
+        '<path d="M0 0H96" stroke="#ff733b" stroke-width="4"/>',
+        '<path d="M0 0H96" stroke="#fff9c5" stroke-width="2"/>',
+        '</g><g id="debris" shape-rendering="crispEdges">',
+        '<path fill="#ff803f" d="M-12-2h4v4h-4zM8-2h4v4h-4zM-2-12h4v4h-4zM-2 8h4v4h-4z"/>',
+        '<path fill="#ffe78b" d="M-9-9h3v3h-3zM6-9h3v3h-3zM-9 6h3v3h-3zM6 6h3v3h-3z"/>',
+        '<path fill="#fff" d="M-2-5h4v3h3v4h-3v3h-4v-3h-3v-4h3z"/></g></defs>',
         "<style>",
-        "#runner{display:none}",
+        "#runner,.beam,.burst{display:none}",
         "@media (prefers-reduced-motion:no-preference){",
-        f".planet,#runner{{animation:{duration}ms linear forwards}}",
-        *rules, *fades,
-        f".jaw{{animation:chew 120ms linear {beats};transform-origin:-6px 1px}}",
-        "@keyframes chew{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1.45)}}",
+        f"#runner{{animation:{duration}ms linear forwards}}",
+        *rules,
+        "@keyframes destroy{to{opacity:0}}",
+        ".beam,.burst{display:inline;opacity:0}",
+        ".beam{animation:fire 220ms linear}",
+        "@keyframes fire{0%{transform:scaleX(0);opacity:1}40%,65%{transform:scaleX(1);opacity:1}100%{opacity:0}}",
+        ".burst{animation:explode 260ms ease-out}",
+        "@keyframes explode{0%{transform:scale(.3);opacity:1}40%{opacity:1}100%{transform:scale(1.65);opacity:0}}",
         f".plume{{animation:burn 120ms steps(2) alternate {beats};transform-origin:-16px 5px}}",
         "@keyframes burn{to{transform:scaleX(.55)}}",
         f"#ship{{animation:face {duration}ms steps(1,end) forwards}}",
@@ -136,8 +161,8 @@ def snack_run(cells):
         *motion,
         f"100%{{transform:translate({exit_x}px,{y}px);opacity:0}}",
         "}}",
-        "</style>",
-        '<g id="runner" display="none"><g id="ship"><use href="#rocket"/></g></g>',
+        "</style>", *shots,
+        '<g id="runner" display="none"><g id="ship"><use href="#rocket"/><path fill="#ffe189" d="M-6-2h7v4h-7z"/></g></g>',
     ])
 
 
@@ -172,7 +197,7 @@ def render(days):
                 last_label=col
             cells.append((row, col, x, y, count))
             s.append(f'<g class="planet" id="day{col}_{row}"><title>{day.isoformat()}: {count} contributions</title>{planet(x,y,count)}</g>')
-        s.append(snack_run(cells))
+        s.append(laser_run(cells))
     s += ['<line x1="44" y1="699" x2="1156" y2="699" stroke="#3d4956"/>',
           t(44,722,"THERMAL INDEX",11,"#e6ac48",700,space=1)]
     for ix,(n,label) in enumerate(zip([0,1,4,8,13,21],["0","1–3","4–7","8–12","13–20","21+"])):
