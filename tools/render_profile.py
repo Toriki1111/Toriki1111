@@ -102,18 +102,17 @@ def flight_plan(cells, seed=None):
         elif nx > 1000:
             direction = 1
         distance = ((nx-x)**2 + (ny-y)**2)**0.5
-        tick += (1 + round(distance / 450)) if count == 0 else (2 + round(distance / 95))
-        hold = 2 if count == 0 else 5
-        yield tick, row, col, nx, ny, direction, hold
+        tick += 2 + round(distance / 95)
+        yield tick, row, col, nx, ny, direction
         x, y = nx, ny
-        tick += hold
+        tick += 5
 
 
 def laser_run(cells, seed):
     route = list(flight_plan(cells, seed))
     if not route:
         return ""
-    last, _, _, x, y, direction, _ = route[-1]
+    last, _, _, x, y, direction = route[-1]
     exit_x = 1220 if direction > 0 else -20
     beats = last + 5 + max(1, round(abs(exit_x-x) / 95))
     duration = beats * 120
@@ -123,7 +122,7 @@ def laser_run(cells, seed):
 
     motion, turns, shots, rules = [], [], [], []
     departure = 0
-    for index, (beat, row, col, x, y, direction, hold) in enumerate(route):
+    for index, (beat, row, col, x, y, direction) in enumerate(route):
         # Fire toward the outer rows from inside the grid. Alternate on the middle row.
         sign = -1 if row < 3 or (row == 3 and index % 2) else 1
         angle = sign * min((45, 25, 35)[index % 3], 30 if row == 3 else 45)
@@ -131,16 +130,15 @@ def laser_run(cells, seed):
         origin = x - direction * 96 * math.cos(radians)
         height = y - 96 * math.sin(radians)
         turns.append(f"{pct(departure)}{{transform:scaleX({direction})}}")
-        departure = beat + hold
+        departure = beat + 5
         # Hold position until the beam fades.
         motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({origin:.3f}px,{height:.3f}px)}}")
         fire = beat * 120
-        beam_ms = 225 if hold == 2 else 540
-        impact = fire + round(beam_ms * 4 / 15)
+        impact = fire + 144
         rules.append(f"#day{col}_{row}{{animation:destroy 60ms {impact}ms forwards}}")
         shots.append(
             f'<g transform="translate({origin:.3f} {height:.3f}) scale({direction} 1) rotate({angle})">'
-            f'<use display="none" class="beam" href="#ray" style="animation-duration:{beam_ms}ms;animation-delay:{fire}ms"/></g>'
+            f'<use display="none" class="beam" href="#ray" style="animation-delay:{fire}ms"/></g>'
             f'<g transform="translate({x} {y})">'
             f'<use display="none" class="burst" href="#debris" style="animation-delay:{impact}ms"/></g>'
         )

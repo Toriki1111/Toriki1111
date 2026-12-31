@@ -19,6 +19,11 @@ class ProfileTests(unittest.TestCase):
             self.assertEqual([counts[i] for i in order(seed)], sorted(counts))
         self.assertEqual(len(list(flight_plan([cells[1]]))), 1)
 
+    def test_same_pace_for_empty_and_active_days(self):
+        for count in (0, 1, 54):
+            route = flight_plan([(0, 0, 974, 568, count), (0, 1, 24, 568, 55)])
+            self.assertEqual([stop[0] for stop in route], [24, 41])
+
     def test_exact_thresholds(self):
         self.assertEqual([planet_level(x) for x in (0,1,3,4,7,8,12,13,20,21,100)], [0,1,1,2,2,3,3,4,4,5,5])
     def test_calendar_uses_real_dates(self):
