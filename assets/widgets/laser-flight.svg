@@ -615,101 +615,101 @@
 @keyframes run{
 0%,2.8369%{transform:translate(24px,568px);opacity:0}
 4.2553%,99.0544%{opacity:1}
-4.2553%,5.4374%{transform:translate(264.0px,625px)}
-6.1466%,7.3286%{transform:translate(344.0px,644px)}
-8.0378%,9.2199%{transform:translate(444.0px,644px)}
-9.9291%,11.1111%{transform:translate(544.0px,606px)}
-11.8203%,13.0024%{transform:translate(684.0px,606px)}
-13.7116%,14.8936%{transform:translate(704.0px,663px)}
-15.3664%,16.5485%{transform:translate(744.0px,644px)}
-17.2577%,18.4397%{transform:translate(804.0px,625px)}
-18.9125%,20.0946%{transform:translate(824.0px,587px)}
-20.8038%,21.9858%{transform:translate(884.0px,606px)}
-22.4586%,23.6407%{transform:translate(904.0px,587px)}
-24.3499%,25.5319%{transform:translate(964.0px,625px)}
-26.2411%,27.4232%{transform:translate(1056.0px,663px)}
-27.8960%,29.0780%{transform:translate(1016.0px,663px)}
-29.7872%,30.9693%{transform:translate(864.0px,587px)}
-31.6785%,32.8605%{transform:translate(924.0px,663px)}
-33.8061%,34.9882%{transform:translate(956.0px,587px)}
-35.6974%,36.8794%{transform:translate(856.0px,644px)}
-37.8251%,39.0071%{transform:translate(656.0px,644px)}
-39.9527%,41.1348%{transform:translate(476.0px,587px)}
-41.6076%,42.7896%{transform:translate(456.0px,606px)}
-43.4988%,44.6809%{transform:translate(344.0px,625px)}
-46.0993%,47.2813%{transform:translate(684.0px,587px)}
-47.9905%,49.1726%{transform:translate(684.0px,663px)}
-50.3546%,51.5366%{transform:translate(964.0px,644px)}
-53.6643%,54.8463%{transform:translate(496.0px,568px)}
-55.7920%,56.9740%{transform:translate(484.0px,663px)}
-57.6832%,58.8652%{transform:translate(604.0px,625px)}
-60.0473%,61.2293%{transform:translate(864.0px,625px)}
-62.1749%,63.3570%{transform:translate(1024.0px,625px)}
-65.2482%,66.4303%{transform:translate(656.0px,663px)}
-67.6123%,68.7943%{transform:translate(436.0px,568px)}
-70.2128%,71.3948%{transform:translate(604.0px,568px)}
-72.3404%,73.5225%{transform:translate(764.0px,606px)}
-74.2317%,75.4137%{transform:translate(816.0px,606px)}
-76.5957%,77.7778%{transform:translate(884.0px,587px)}
-78.7234%,79.9054%{transform:translate(1024.0px,644px)}
-80.3783%,81.5603%{transform:translate(1024.0px,606px)}
-82.7423%,83.9243%{transform:translate(896.0px,625px)}
-84.6336%,85.8156%{transform:translate(816.0px,587px)}
-87.2340%,88.4161%{transform:translate(416.0px,682px)}
-89.1253%,90.3073%{transform:translate(284.0px,644px)}
-91.2530%,92.4350%{transform:translate(444.0px,625px)}
-93.3806%,94.5626%{transform:translate(664.0px,568px)}
-95.9811%,97.1631%{transform:translate(476.0px,663px)}
-97.8723%,99.0544%{transform:translate(456.0px,587px)}
+4.2553%,5.4374%{transform:translate(276.862px,577.000px)}
+6.1466%,7.3286%{transform:translate(352.994px,603.429px)}
+8.0378%,9.2199%{transform:translate(461.361px,588.937px)}
+9.9291%,11.1111%{transform:translate(572.118px,673.882px)}
+11.8203%,13.0024%{transform:translate(692.994px,646.571px)}
+13.7116%,14.8936%{transform:translate(721.361px,607.937px)}
+15.3664%,16.5485%{transform:translate(772.118px,576.118px)}
+17.2577%,18.4397%{transform:translate(812.994px,665.571px)}
+18.9125%,20.0946%{transform:translate(841.361px,642.063px)}
+20.8038%,21.9858%{transform:translate(912.118px,673.882px)}
+22.4586%,23.6407%{transform:translate(912.994px,627.571px)}
+24.3499%,25.5319%{transform:translate(976.862px,673.000px)}
+26.2411%,27.4232%{transform:translate(1027.882px,595.118px)}
+27.8960%,29.0780%{transform:translate(1007.006px,622.429px)}
+29.7872%,30.9693%{transform:translate(881.361px,642.063px)}
+31.6785%,32.8605%{transform:translate(952.118px,595.118px)}
+33.8061%,34.9882%{transform:translate(947.006px,627.571px)}
+35.6974%,36.8794%{transform:translate(838.639px,588.937px)}
+37.8251%,39.0071%{transform:translate(627.882px,576.118px)}
+39.9527%,41.1348%{transform:translate(467.006px,627.571px)}
+41.6076%,42.7896%{transform:translate(438.639px,661.063px)}
+43.4988%,44.6809%{transform:translate(356.862px,673.000px)}
+46.0993%,47.2813%{transform:translate(692.994px,627.571px)}
+47.9905%,49.1726%{transform:translate(701.361px,607.937px)}
+50.3546%,51.5366%{transform:translate(992.118px,576.118px)}
+53.6643%,54.8463%{transform:translate(487.006px,608.571px)}
+55.7920%,56.9740%{transform:translate(501.361px,607.937px)}
+57.6832%,58.8652%{transform:translate(616.862px,673.000px)}
+60.0473%,61.2293%{transform:translate(872.994px,584.429px)}
+62.1749%,63.3570%{transform:translate(1036.862px,673.000px)}
+65.2482%,66.4303%{transform:translate(627.882px,595.118px)}
+67.6123%,68.7943%{transform:translate(427.006px,608.571px)}
+70.2128%,71.3948%{transform:translate(621.361px,623.063px)}
+72.3404%,73.5225%{transform:translate(792.118px,673.882px)}
+74.2317%,75.4137%{transform:translate(807.006px,646.571px)}
+76.5957%,77.7778%{transform:translate(901.361px,642.063px)}
+78.7234%,79.9054%{transform:translate(1052.118px,576.118px)}
+80.3783%,81.5603%{transform:translate(1032.994px,646.571px)}
+82.7423%,83.9243%{transform:translate(883.138px,577.000px)}
+84.6336%,85.8156%{transform:translate(787.882px,654.882px)}
+87.2340%,88.4161%{transform:translate(407.006px,641.429px)}
+89.1253%,90.3073%{transform:translate(301.361px,588.937px)}
+91.2530%,92.4350%{transform:translate(456.862px,577.000px)}
+93.3806%,94.5626%{transform:translate(672.994px,608.571px)}
+95.9811%,97.1631%{transform:translate(458.639px,607.937px)}
+97.8723%,99.0544%{transform:translate(427.882px,654.882px)}
 100%{transform:translate(-20px,587px);opacity:0}
 }}
 </style>
-<g transform="translate(264.0 625) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:2160ms"/></g><g transform="translate(360.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:2304ms"/></g>
-<g transform="translate(344.0 644) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:3120ms"/></g><g transform="translate(440.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:3264ms"/></g>
-<g transform="translate(444.0 644) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:4080ms"/></g><g transform="translate(540.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:4224ms"/></g>
-<g transform="translate(544.0 606) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:5040ms"/></g><g transform="translate(640.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:5184ms"/></g>
-<g transform="translate(684.0 606) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:6000ms"/></g><g transform="translate(780.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:6144ms"/></g>
-<g transform="translate(704.0 663) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:6960ms"/></g><g transform="translate(800.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:7104ms"/></g>
-<g transform="translate(744.0 644) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:7800ms"/></g><g transform="translate(840.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:7944ms"/></g>
-<g transform="translate(804.0 625) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:8760ms"/></g><g transform="translate(900.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:8904ms"/></g>
-<g transform="translate(824.0 587) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:9600ms"/></g><g transform="translate(920.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:9744ms"/></g>
-<g transform="translate(884.0 606) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:10560ms"/></g><g transform="translate(980.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:10704ms"/></g>
-<g transform="translate(904.0 587) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:11400ms"/></g><g transform="translate(1000.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:11544ms"/></g>
-<g transform="translate(964.0 625) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:12360ms"/></g><g transform="translate(1060.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:12504ms"/></g>
-<g transform="translate(1056.0 663) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:13320ms"/></g><g transform="translate(960.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:13464ms"/></g>
-<g transform="translate(1016.0 663) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:14160ms"/></g><g transform="translate(920.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:14304ms"/></g>
-<g transform="translate(864.0 587) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:15120ms"/></g><g transform="translate(960.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:15264ms"/></g>
-<g transform="translate(924.0 663) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:16080ms"/></g><g transform="translate(1020.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:16224ms"/></g>
-<g transform="translate(956.0 587) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:17160ms"/></g><g transform="translate(860.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:17304ms"/></g>
-<g transform="translate(856.0 644) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:18120ms"/></g><g transform="translate(760.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:18264ms"/></g>
-<g transform="translate(656.0 644) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:19200ms"/></g><g transform="translate(560.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:19344ms"/></g>
-<g transform="translate(476.0 587) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:20280ms"/></g><g transform="translate(380.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:20424ms"/></g>
-<g transform="translate(456.0 606) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:21120ms"/></g><g transform="translate(360.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:21264ms"/></g>
-<g transform="translate(344.0 625) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:22080ms"/></g><g transform="translate(440.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:22224ms"/></g>
-<g transform="translate(684.0 587) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:23400ms"/></g><g transform="translate(780.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:23544ms"/></g>
-<g transform="translate(684.0 663) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:24360ms"/></g><g transform="translate(780.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:24504ms"/></g>
-<g transform="translate(964.0 644) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:25560ms"/></g><g transform="translate(1060.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:25704ms"/></g>
-<g transform="translate(496.0 568) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:27240ms"/></g><g transform="translate(400.0 568)"><use display="none" class="burst" href="#debris" style="animation-delay:27384ms"/></g>
-<g transform="translate(484.0 663) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:28320ms"/></g><g transform="translate(580.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:28464ms"/></g>
-<g transform="translate(604.0 625) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:29280ms"/></g><g transform="translate(700.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:29424ms"/></g>
-<g transform="translate(864.0 625) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:30480ms"/></g><g transform="translate(960.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:30624ms"/></g>
-<g transform="translate(1024.0 625) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:31560ms"/></g><g transform="translate(1120.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:31704ms"/></g>
-<g transform="translate(656.0 663) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:33120ms"/></g><g transform="translate(560.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:33264ms"/></g>
-<g transform="translate(436.0 568) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:34320ms"/></g><g transform="translate(340.0 568)"><use display="none" class="burst" href="#debris" style="animation-delay:34464ms"/></g>
-<g transform="translate(604.0 568) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:35640ms"/></g><g transform="translate(700.0 568)"><use display="none" class="burst" href="#debris" style="animation-delay:35784ms"/></g>
-<g transform="translate(764.0 606) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:36720ms"/></g><g transform="translate(860.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:36864ms"/></g>
-<g transform="translate(816.0 606) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:37680ms"/></g><g transform="translate(720.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:37824ms"/></g>
-<g transform="translate(884.0 587) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:38880ms"/></g><g transform="translate(980.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:39024ms"/></g>
-<g transform="translate(1024.0 644) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:39960ms"/></g><g transform="translate(1120.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:40104ms"/></g>
-<g transform="translate(1024.0 606) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:40800ms"/></g><g transform="translate(1120.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:40944ms"/></g>
-<g transform="translate(896.0 625) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:42000ms"/></g><g transform="translate(800.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:42144ms"/></g>
-<g transform="translate(816.0 587) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:42960ms"/></g><g transform="translate(720.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:43104ms"/></g>
-<g transform="translate(416.0 682) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:44280ms"/></g><g transform="translate(320.0 682)"><use display="none" class="burst" href="#debris" style="animation-delay:44424ms"/></g>
-<g transform="translate(284.0 644) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:45240ms"/></g><g transform="translate(380.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:45384ms"/></g>
-<g transform="translate(444.0 625) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:46320ms"/></g><g transform="translate(540.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:46464ms"/></g>
-<g transform="translate(664.0 568) scale(1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:47400ms"/></g><g transform="translate(760.0 568)"><use display="none" class="burst" href="#debris" style="animation-delay:47544ms"/></g>
-<g transform="translate(476.0 663) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:48720ms"/></g><g transform="translate(380.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:48864ms"/></g>
-<g transform="translate(456.0 587) scale(-1 1)"><use display="none" class="beam" href="#ray" style="animation-delay:49680ms"/></g><g transform="translate(360.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:49824ms"/></g>
+<g transform="translate(276.862 577.000) scale(1 1) rotate(30)"><use display="none" class="beam" href="#ray" style="animation-delay:2160ms"/></g><g transform="translate(360.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:2304ms"/></g>
+<g transform="translate(352.994 603.429) scale(1 1) rotate(25)"><use display="none" class="beam" href="#ray" style="animation-delay:3120ms"/></g><g transform="translate(440.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:3264ms"/></g>
+<g transform="translate(461.361 588.937) scale(1 1) rotate(35)"><use display="none" class="beam" href="#ray" style="animation-delay:4080ms"/></g><g transform="translate(540.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:4224ms"/></g>
+<g transform="translate(572.118 673.882) scale(1 1) rotate(-45)"><use display="none" class="beam" href="#ray" style="animation-delay:5040ms"/></g><g transform="translate(640.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:5184ms"/></g>
+<g transform="translate(692.994 646.571) scale(1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:6000ms"/></g><g transform="translate(780.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:6144ms"/></g>
+<g transform="translate(721.361 607.937) scale(1 1) rotate(35)"><use display="none" class="beam" href="#ray" style="animation-delay:6960ms"/></g><g transform="translate(800.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:7104ms"/></g>
+<g transform="translate(772.118 576.118) scale(1 1) rotate(45)"><use display="none" class="beam" href="#ray" style="animation-delay:7800ms"/></g><g transform="translate(840.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:7944ms"/></g>
+<g transform="translate(812.994 665.571) scale(1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:8760ms"/></g><g transform="translate(900.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:8904ms"/></g>
+<g transform="translate(841.361 642.063) scale(1 1) rotate(-35)"><use display="none" class="beam" href="#ray" style="animation-delay:9600ms"/></g><g transform="translate(920.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:9744ms"/></g>
+<g transform="translate(912.118 673.882) scale(1 1) rotate(-45)"><use display="none" class="beam" href="#ray" style="animation-delay:10560ms"/></g><g transform="translate(980.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:10704ms"/></g>
+<g transform="translate(912.994 627.571) scale(1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:11400ms"/></g><g transform="translate(1000.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:11544ms"/></g>
+<g transform="translate(976.862 673.000) scale(1 1) rotate(-30)"><use display="none" class="beam" href="#ray" style="animation-delay:12360ms"/></g><g transform="translate(1060.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:12504ms"/></g>
+<g transform="translate(1027.882 595.118) scale(-1 1) rotate(45)"><use display="none" class="beam" href="#ray" style="animation-delay:13320ms"/></g><g transform="translate(960.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:13464ms"/></g>
+<g transform="translate(1007.006 622.429) scale(-1 1) rotate(25)"><use display="none" class="beam" href="#ray" style="animation-delay:14160ms"/></g><g transform="translate(920.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:14304ms"/></g>
+<g transform="translate(881.361 642.063) scale(1 1) rotate(-35)"><use display="none" class="beam" href="#ray" style="animation-delay:15120ms"/></g><g transform="translate(960.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:15264ms"/></g>
+<g transform="translate(952.118 595.118) scale(1 1) rotate(45)"><use display="none" class="beam" href="#ray" style="animation-delay:16080ms"/></g><g transform="translate(1020.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:16224ms"/></g>
+<g transform="translate(947.006 627.571) scale(-1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:17160ms"/></g><g transform="translate(860.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:17304ms"/></g>
+<g transform="translate(838.639 588.937) scale(-1 1) rotate(35)"><use display="none" class="beam" href="#ray" style="animation-delay:18120ms"/></g><g transform="translate(760.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:18264ms"/></g>
+<g transform="translate(627.882 576.118) scale(-1 1) rotate(45)"><use display="none" class="beam" href="#ray" style="animation-delay:19200ms"/></g><g transform="translate(560.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:19344ms"/></g>
+<g transform="translate(467.006 627.571) scale(-1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:20280ms"/></g><g transform="translate(380.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:20424ms"/></g>
+<g transform="translate(438.639 661.063) scale(-1 1) rotate(-35)"><use display="none" class="beam" href="#ray" style="animation-delay:21120ms"/></g><g transform="translate(360.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:21264ms"/></g>
+<g transform="translate(356.862 673.000) scale(1 1) rotate(-30)"><use display="none" class="beam" href="#ray" style="animation-delay:22080ms"/></g><g transform="translate(440.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:22224ms"/></g>
+<g transform="translate(692.994 627.571) scale(1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:23400ms"/></g><g transform="translate(780.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:23544ms"/></g>
+<g transform="translate(701.361 607.937) scale(1 1) rotate(35)"><use display="none" class="beam" href="#ray" style="animation-delay:24360ms"/></g><g transform="translate(780.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:24504ms"/></g>
+<g transform="translate(992.118 576.118) scale(1 1) rotate(45)"><use display="none" class="beam" href="#ray" style="animation-delay:25560ms"/></g><g transform="translate(1060.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:25704ms"/></g>
+<g transform="translate(487.006 608.571) scale(-1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:27240ms"/></g><g transform="translate(400.0 568)"><use display="none" class="burst" href="#debris" style="animation-delay:27384ms"/></g>
+<g transform="translate(501.361 607.937) scale(1 1) rotate(35)"><use display="none" class="beam" href="#ray" style="animation-delay:28320ms"/></g><g transform="translate(580.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:28464ms"/></g>
+<g transform="translate(616.862 673.000) scale(1 1) rotate(-30)"><use display="none" class="beam" href="#ray" style="animation-delay:29280ms"/></g><g transform="translate(700.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:29424ms"/></g>
+<g transform="translate(872.994 584.429) scale(1 1) rotate(25)"><use display="none" class="beam" href="#ray" style="animation-delay:30480ms"/></g><g transform="translate(960.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:30624ms"/></g>
+<g transform="translate(1036.862 673.000) scale(1 1) rotate(-30)"><use display="none" class="beam" href="#ray" style="animation-delay:31560ms"/></g><g transform="translate(1120.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:31704ms"/></g>
+<g transform="translate(627.882 595.118) scale(-1 1) rotate(45)"><use display="none" class="beam" href="#ray" style="animation-delay:33120ms"/></g><g transform="translate(560.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:33264ms"/></g>
+<g transform="translate(427.006 608.571) scale(-1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:34320ms"/></g><g transform="translate(340.0 568)"><use display="none" class="burst" href="#debris" style="animation-delay:34464ms"/></g>
+<g transform="translate(621.361 623.063) scale(1 1) rotate(-35)"><use display="none" class="beam" href="#ray" style="animation-delay:35640ms"/></g><g transform="translate(700.0 568)"><use display="none" class="burst" href="#debris" style="animation-delay:35784ms"/></g>
+<g transform="translate(792.118 673.882) scale(1 1) rotate(-45)"><use display="none" class="beam" href="#ray" style="animation-delay:36720ms"/></g><g transform="translate(860.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:36864ms"/></g>
+<g transform="translate(807.006 646.571) scale(-1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:37680ms"/></g><g transform="translate(720.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:37824ms"/></g>
+<g transform="translate(901.361 642.063) scale(1 1) rotate(-35)"><use display="none" class="beam" href="#ray" style="animation-delay:38880ms"/></g><g transform="translate(980.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:39024ms"/></g>
+<g transform="translate(1052.118 576.118) scale(1 1) rotate(45)"><use display="none" class="beam" href="#ray" style="animation-delay:39960ms"/></g><g transform="translate(1120.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:40104ms"/></g>
+<g transform="translate(1032.994 646.571) scale(1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:40800ms"/></g><g transform="translate(1120.0 606)"><use display="none" class="burst" href="#debris" style="animation-delay:40944ms"/></g>
+<g transform="translate(883.138 577.000) scale(-1 1) rotate(30)"><use display="none" class="beam" href="#ray" style="animation-delay:42000ms"/></g><g transform="translate(800.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:42144ms"/></g>
+<g transform="translate(787.882 654.882) scale(-1 1) rotate(-45)"><use display="none" class="beam" href="#ray" style="animation-delay:42960ms"/></g><g transform="translate(720.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:43104ms"/></g>
+<g transform="translate(407.006 641.429) scale(-1 1) rotate(25)"><use display="none" class="beam" href="#ray" style="animation-delay:44280ms"/></g><g transform="translate(320.0 682)"><use display="none" class="burst" href="#debris" style="animation-delay:44424ms"/></g>
+<g transform="translate(301.361 588.937) scale(1 1) rotate(35)"><use display="none" class="beam" href="#ray" style="animation-delay:45240ms"/></g><g transform="translate(380.0 644)"><use display="none" class="burst" href="#debris" style="animation-delay:45384ms"/></g>
+<g transform="translate(456.862 577.000) scale(1 1) rotate(30)"><use display="none" class="beam" href="#ray" style="animation-delay:46320ms"/></g><g transform="translate(540.0 625)"><use display="none" class="burst" href="#debris" style="animation-delay:46464ms"/></g>
+<g transform="translate(672.994 608.571) scale(1 1) rotate(-25)"><use display="none" class="beam" href="#ray" style="animation-delay:47400ms"/></g><g transform="translate(760.0 568)"><use display="none" class="burst" href="#debris" style="animation-delay:47544ms"/></g>
+<g transform="translate(458.639 607.937) scale(-1 1) rotate(35)"><use display="none" class="beam" href="#ray" style="animation-delay:48720ms"/></g><g transform="translate(380.0 663)"><use display="none" class="burst" href="#debris" style="animation-delay:48864ms"/></g>
+<g transform="translate(427.882 654.882) scale(-1 1) rotate(-45)"><use display="none" class="beam" href="#ray" style="animation-delay:49680ms"/></g><g transform="translate(360.0 587)"><use display="none" class="burst" href="#debris" style="animation-delay:49824ms"/></g>
 <g id="runner" display="none"><g id="ship"><use href="#rocket"/><path fill="#ffe189" d="M-6-2h7v4h-7z"/></g></g>
 <line x1="44" y1="699" x2="1156" y2="699" stroke="#3d4956"/>
 <text x="44" y="722" fill="#e6ac48" font-family="Arial, Helvetica, sans-serif" font-size="11" font-weight="700" text-anchor="start" letter-spacing="1">THERMAL INDEX</text>

@@ -3,6 +3,7 @@ import argparse
 import base64
 import datetime as dt
 import json
+import math
 import os
 from pathlib import Path
 import tempfile
@@ -115,17 +116,22 @@ def laser_run(cells):
 
     motion, turns, shots, rules = [], [], [], []
     departure = 0
-    for beat, row, col, x, y, direction in route:
+    for index, (beat, row, col, x, y, direction) in enumerate(route):
+        # Fire toward the outer rows from inside the grid. Alternate on the middle row.
+        sign = -1 if row < 3 or (row == 3 and index % 2) else 1
+        angle = sign * min((45, 25, 35)[index % 3], 30 if row == 3 else 45)
+        radians = math.radians(angle)
+        origin = x - direction * 96 * math.cos(radians)
+        height = y - 96 * math.sin(radians)
         turns.append(f"{pct(departure)}{{transform:scaleX({direction})}}")
         departure = beat + 5
         # Hold position until the beam has landed and the debris has faded.
-        origin = x - 96 * direction
-        motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({origin}px,{y}px)}}")
+        motion.append(f"{pct(beat)},{pct(departure)}{{transform:translate({origin:.3f}px,{height:.3f}px)}}")
         fire = beat * 120
         impact = fire + 144
         rules.append(f"#day{col}_{row}{{animation:destroy 60ms {impact}ms forwards}}")
         shots.append(
-            f'<g transform="translate({origin} {y}) scale({direction} 1)">'
+            f'<g transform="translate({origin:.3f} {height:.3f}) scale({direction} 1) rotate({angle})">'
             f'<use display="none" class="beam" href="#ray" style="animation-delay:{fire}ms"/></g>'
             f'<g transform="translate({x} {y})">'
             f'<use display="none" class="burst" href="#debris" style="animation-delay:{impact}ms"/></g>'
