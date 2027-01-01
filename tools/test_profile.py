@@ -2,6 +2,7 @@ import datetime as dt
 import io
 import json
 from pathlib import Path
+import re
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -123,5 +124,25 @@ class ProfileTests(unittest.TestCase):
                         main()
                 self.assertEqual(target.read_bytes(), b"<svg>last valid profile</svg>")
                 self.assertEqual(list(target.parent.iterdir()), [target])
+
+    def test_rendered_calendar_labels_and_shots_match_days(self):
+        end = dt.date(2027, 1, 1)
+        days = [(end - dt.timedelta(days=i), i % 6)
+                for i in reversed(range(370))]
+        svg = render(days)
+        root = ET.fromstring(svg)
+        planets = root.findall(".//{*}g[@class='planet']")
+        self.assertEqual([p.find("{*}title").text for p in planets],
+                         [f"{day.isoformat()}: {count} contributions"
+                          for day, count in days])
+        ids = [p.get("id") for p in planets]
+        self.assertEqual(len(set(ids)), len(days))
+        shots = re.findall(r"#(day\d+_\d+)\{animation:destroy\b", svg)
+        self.assertCountEqual(shots, ids)
+
+    def test_unchanged_calendar_renders_identical_svg(self):
+        start = dt.date(2026, 12, 24)
+        days = [(start + dt.timedelta(days=i), i % 3) for i in range(12)]
+        self.assertEqual(render(days), render(days))
 
 if __name__=="__main__": unittest.main()
