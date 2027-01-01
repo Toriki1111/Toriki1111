@@ -12,6 +12,7 @@ on:
       - 'assets/banners/frame.svg'
       - 'tools/render_profile.py'
       - 'tools/pixel.py'
+      - 'tools/test_*.py'
       - '.github/workflows/orbital-profile.yml'
 
 permissions:
