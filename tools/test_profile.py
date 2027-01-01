@@ -1,7 +1,12 @@
 import datetime as dt
+import io
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
 import xml.etree.ElementTree as ET
-from render_profile import flight_plan, calendar_days, planet_level, render, query_calendar
+from render_profile import flight_plan, calendar_days, planet_level, render, query_calendar, main
 class ProfileTests(unittest.TestCase):
     def test_flight_order(self):
         cells = [(0, i, 80+i*20, 568, n) for i, n in enumerate([54, 0, 2, 1, 2, 32])]
@@ -66,4 +71,57 @@ class ProfileTests(unittest.TestCase):
             calendar_days({"totalContributions":4,"weeks":[{"contributionDays":[{"date":"2026-12-29","contributionCount":3}]}]})
     def test_no_credentials_in_markup(self):
         self.assertNotIn("GITHUB_TOKEN",render(None))
+
+    def test_query_calendar_rejects_missing_token_without_http(self):
+        with patch("render_profile.urllib.request.urlopen") as request:
+            with self.assertRaisesRegex(ValueError, "GitHub token required"):
+                query_calendar(None)
+            request.assert_not_called()
+
+    def test_query_calendar_reads_requested_user(self):
+        calendar = {"totalContributions": 2, "weeks": [{"contributionDays": [
+            {"date": "2027-01-01", "contributionCount": 2}]}]}
+        payload = {"data": {"user": {"contributionsCollection": {
+            "contributionCalendar": calendar}}}}
+        with patch("render_profile.urllib.request.urlopen", return_value=io.BytesIO(
+            json.dumps(payload).encode())) as request:
+            self.assertEqual(query_calendar("test-token", login="example"), calendar)
+        req = request.call_args.args[0]
+        self.assertEqual(req.full_url, "https://api.github.com/graphql")
+        self.assertEqual(req.get_method(), "POST")
+        self.assertEqual(json.loads(req.data)["variables"], {"login": "example"})
+        self.assertEqual(req.get_header("Authorization"), "Bearer test-token")
+        self.assertEqual(request.call_args.kwargs["timeout"], 25)
+
+    def test_gap_duplicate_and_reversed_days_are_rejected(self):
+        for dates in (("2027-01-01", "2027-01-03"),
+                      ("2027-01-01", "2027-01-01"),
+                      ("2027-01-02", "2027-01-01")):
+            with self.subTest(dates=dates):
+                calendar = {"totalContributions": 2, "weeks": [{"contributionDays": [
+                    {"date": date, "contributionCount": 1} for date in dates]}]}
+                with self.assertRaisesRegex(ValueError, "Missing, duplicated or unordered"):
+                    calendar_days(calendar)
+
+    def test_failed_refresh_preserves_last_published_svg(self):
+        invalid_calendar = {"totalContributions": 9, "weeks": []}
+        invalid_data = {"data": {"user": {"contributionsCollection": {
+            "contributionCalendar": invalid_calendar}}}}
+        for payload in ({"errors": [{"message": "Unavailable"}]},
+                        {"data": {"user": None}}, invalid_data):
+            with self.subTest(payload=payload), tempfile.TemporaryDirectory() as folder:
+                assets = Path(folder)
+                target = assets / "widgets" / "profile-grid.svg"
+                target.parent.mkdir()
+                target.write_bytes(b"<svg>last valid profile</svg>")
+                with patch("render_profile.ASSETS", assets), \
+                     patch("sys.argv", ["render_profile.py"]), \
+                     patch.dict("os.environ", {"GITHUB_TOKEN": "test-token"}), \
+                     patch("render_profile.urllib.request.urlopen", return_value=io.BytesIO(
+                         json.dumps(payload).encode())):
+                    with self.assertRaises(ValueError):
+                        main()
+                self.assertEqual(target.read_bytes(), b"<svg>last valid profile</svg>")
+                self.assertEqual(list(target.parent.iterdir()), [target])
+
 if __name__=="__main__": unittest.main()
