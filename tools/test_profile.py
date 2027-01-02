@@ -1,3 +1,4 @@
+import base64
 import datetime as dt
 import io
 import json
@@ -7,7 +8,7 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import xml.etree.ElementTree as ET
-from render_profile import flight_plan, calendar_days, planet_level, render, query_calendar, main
+from render_profile import flight_plan, calendar_days, planet_level, render, query_calendar, main, image_layer
 class ProfileTests(unittest.TestCase):
     def test_flight_order(self):
         cells = [(0, i, 80+i*20, 568, n) for i, n in enumerate([54, 0, 2, 1, 2, 32])]
@@ -139,6 +140,48 @@ class ProfileTests(unittest.TestCase):
         self.assertEqual(len(set(ids)), len(days))
         shots = re.findall(r"#(day\d+_\d+)\{animation:destroy\b", svg)
         self.assertCountEqual(shots, ids)
+
+    def test_supported_backgrounds_are_embedded_with_matching_mime_type(self):
+        # The renderer embeds bytes unchanged; use a tiny fixture for each extension.
+        payload = b"background fixture"
+        for extension, mime in (("png", "image/png"), ("jpg", "image/jpeg"),
+                                ("jpeg", "image/jpeg"), ("webp", "image/webp")):
+            with self.subTest(extension=extension), tempfile.TemporaryDirectory() as folder:
+                root = Path(folder)
+                images = root / "images"
+                images.mkdir()
+                with patch("render_profile.ROOT", root):
+                    self.assertEqual(image_layer(), "")
+                    (images / f"background.{extension}").write_bytes(payload)
+                    element = ET.fromstring("<svg>" + image_layer() + "</svg>").find("image")
+                    uri = element.get("href")
+                    prefix, encoded = uri.split(",", 1)
+                    self.assertEqual(prefix, f"data:{mime};base64")
+                    self.assertEqual(base64.b64decode(encoded), payload)
+                    self.assertEqual(element.get("clip-path"), "url(#heroClip)")
+                    self.assertEqual(element.get("preserveAspectRatio"), "xMidYMid slice")
+
+    def test_oversized_background_cannot_replace_last_valid_svg(self):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            assets = root / "assets"
+            images = root / "images"
+            images.mkdir()
+            (assets / "banners").mkdir(parents=True)
+            (assets / "banners" / "frame.svg").write_text(
+                '<svg xmlns="http://www.w3.org/2000/svg"><!-- BACKGROUND --></svg>',
+                encoding="utf-8")
+            target = assets / "widgets" / "profile-grid.svg"
+            target.parent.mkdir()
+            target.write_bytes(b"<svg>last valid profile</svg>")
+            with (images / "background.png").open("wb") as image:
+                image.truncate(5 * 1024 * 1024 + 1)
+            with patch("render_profile.ROOT", root), patch("render_profile.ASSETS", assets), \
+                 patch("sys.argv", ["render_profile.py", "--pending"]):
+                with self.assertRaisesRegex(ValueError, "5 MiB or smaller"):
+                    main()
+            self.assertEqual(target.read_bytes(), b"<svg>last valid profile</svg>")
+            self.assertEqual(list(target.parent.iterdir()), [target])
 
     def test_unchanged_calendar_renders_identical_svg(self):
         start = dt.date(2026, 12, 24)
